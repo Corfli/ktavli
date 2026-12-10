@@ -13,12 +13,12 @@
 // what a cell of the board shows
 אפשרויות Cell: empty, body, head, food, bonus, crash סוף
 
-מבנה Point:
+מבנה Point
     שלם x
     שלם y
 סוף
 
-מבנה Game:
+מבנה Game
     שלם width
     שלם height
     שלם speed := 2          // 1 slow, 2 normal, 3 fast
@@ -42,7 +42,7 @@
 // the board in cells; a cell is two letters wide, so it comes out square
 board_w := 24
 board_h := 16
-אם ארגומנטים.אורך == 2 וגם ארגומנטים[0].הוא_שלם() וגם ארגומנטים[1].הוא_שלם() אז:
+אם ארגומנטים.אורך == 2 וגם ארגומנטים[0].הוא_שלם() וגם ארגומנטים[1].הוא_שלם()
     board_w = מינימום(מקסימום(שלם(ארגומנטים[0]), 16), 60)
     board_h = מינימום(מקסימום(שלם(ארגומנטים[1]), 14), 40)
 סוף
@@ -52,8 +52,8 @@ best := load_best()
 
 // ---------- the game ----------
 
-פעולה Point.next(עצמי, Dir d) מחזירה Point:
-    בחר d:
+פעולה Point.next(עצמי, Dir d) מחזירה Point
+    בחר d
         מקרה Dir.up:
             החזר Point(עצמי.x, עצמי.y - 1)
         מקרה Dir.down:
@@ -66,19 +66,19 @@ best := load_best()
 סוף
 
 // up and down: 0, left and right: 1
-פעולה axis(Dir d) מחזירה שלם:
+פעולה axis(Dir d) מחזירה שלם
     החזר שלם(d) / 2
 סוף
 
-פעולה Game.at(עצמי, Point p) מחזירה שלם:
+פעולה Game.at(עצמי, Point p) מחזירה שלם
     החזר p.y * עצמי.width + p.x
 סוף
 
-פעולה Game.setup(משנה עצמי):
-    עבור i מ-0 עד לפני עצמי.width * עצמי.height בצע:
+פעולה Game.setup(משנה עצמי)
+    עבור i מ 0 עד לפני עצמי.width * עצמי.height
         עצמי.taken.הוסף(שקר)
     סוף
-    עבור i מ-0 עד לפני 4 בצע:
+    עבור i מ 0 עד לפני 4
         p := Point(עצמי.width / 3 - i, עצמי.height / 2)
         עצמי.body.הוסף(p)
         עצמי.taken[עצמי.at(p)] = אמת
@@ -86,26 +86,26 @@ best := load_best()
     עצמי.food = עצמי.free_cell()
 סוף
 
-פעולה Game.is_free(עצמי, Point p) מחזירה בוליאני:
-    אם עצמי.taken[עצמי.at(p)] או p == עצמי.food אז:
+פעולה Game.is_free(עצמי, Point p) מחזירה בוליאני
+    אם עצמי.taken[עצמי.at(p)] או p == עצמי.food
         החזר שקר
     סוף
     החזר עצמי.bonus_left == 0 או p != עצמי.bonus
 סוף
 
 // a random free cell, every one as likely; (-1, -1) when there's none
-פעולה Game.free_cell(עצמי) מחזירה Point:
+פעולה Game.free_cell(עצמי) מחזירה Point
     n := 0
-    עבור y מ-0 עד לפני עצמי.height בצע:
-        עבור x מ-0 עד לפני עצמי.width בצע:
+    עבור y מ 0 עד לפני עצמי.height
+        עבור x מ 0 עד לפני עצמי.width
             אם עצמי.is_free(Point(x, y)) אז: n++ סוף
         סוף
     סוף
-    אם n > 0 אז:
+    אם n > 0
         pick := אקראי(1, n)
-        עבור y מ-0 עד לפני עצמי.height בצע:
-            עבור x מ-0 עד לפני עצמי.width בצע:
-                אם עצמי.is_free(Point(x, y)) אז:
+        עבור y מ 0 עד לפני עצמי.height
+            עבור x מ 0 עד לפני עצמי.width
+                אם עצמי.is_free(Point(x, y))
                     pick--
                     אם pick == 0 אז: החזר Point(x, y) סוף
                 סוף
@@ -117,25 +117,25 @@ best := load_best()
 
 // Turns wait for their step, so two quick keys (up, then left) both
 // count. Turning back into the snake, or the way it already goes, doesn't.
-פעולה Game.steer(משנה עצמי, Dir d):
+פעולה Game.steer(משנה עצמי, Dir d)
     last := עצמי.dir
-    אם עצמי.turns.אורך > 0 אז:
+    אם עצמי.turns.אורך > 0
         last = עצמי.turns[עצמי.turns.אורך - 1]
     סוף
-    אם axis(d) != axis(last) וגם עצמי.turns.אורך < 3 אז:
+    אם axis(d) != axis(last) וגם עצמי.turns.אורך < 3
         עצמי.turns.הוסף(d)
     סוף
 סוף
 
-פעולה Game.step(משנה עצמי):
-    אם עצמי.turns.אורך > 0 אז:
+פעולה Game.step(משנה עצמי)
+    אם עצמי.turns.אורך > 0
         עצמי.dir = עצמי.turns.הסר(0)
     סוף
     head := עצמי.body[0].next(עצמי.dir)
-    אם לא עצמי.walls אז:
+    אם לא עצמי.walls
         head = Point((head.x + עצמי.width) % עצמי.width, (head.y + עצמי.height) % עצמי.height)
     סוף
-    אם head.x < 0 או head.y < 0 או head.x >= עצמי.width או head.y >= עצמי.height אז:
+    אם head.x < 0 או head.y < 0 או head.x >= עצמי.width או head.y >= עצמי.height
         עצמי.over = אמת
         החזר
     סוף
@@ -143,10 +143,10 @@ best := load_best()
     // just was; not when the snake grows, though
     grows := head == עצמי.food
     tail := עצמי.body[עצמי.body.אורך - 1]
-    אם לא grows אז:
+    אם לא grows
         עצמי.taken[עצמי.at(tail)] = שקר
     סוף
-    אם עצמי.taken[עצמי.at(head)] אז:
+    אם עצמי.taken[עצמי.at(head)]
         עצמי.taken[עצמי.at(tail)] = אמת
         עצמי.over = אמת
         החזר
@@ -156,37 +156,37 @@ best := load_best()
     עצמי.taken[עצמי.at(head)] = אמת
     paint(head, Cell.head)
 
-    אם grows אז:
+    אם grows
         עצמי.eaten++
         עצמי.score += 10 * עצמי.speed
-        אם עצמי.eaten % 5 == 0 וגם עצמי.bonus_left == 0 אז:
+        אם עצמי.eaten % 5 == 0 וגם עצמי.bonus_left == 0
             עצמי.bonus = עצמי.free_cell()
-            אם עצמי.bonus.x >= 0 אז:
+            אם עצמי.bonus.x >= 0
                 עצמי.bonus_left = עצמי.width + עצמי.height
                 paint(עצמי.bonus, Cell.bonus)
             סוף
         סוף
         עצמי.food = עצמי.free_cell()
-        אם עצמי.food.x < 0 אז:
+        אם עצמי.food.x < 0
             עצמי.won = אמת
             עצמי.over = אמת
             החזר
         סוף
         paint(עצמי.food, Cell.food)
-    אחרת:
+    אחרת
         עצמי.body.שלוף()
-        אם tail != head אז:
+        אם tail != head
             paint(tail, Cell.empty)
         סוף
     סוף
 
-    אם עצמי.bonus_left > 0 אז:
-        אם head == עצמי.bonus אז:
+    אם עצמי.bonus_left > 0
+        אם head == עצמי.bonus
             עצמי.score += 50 * עצמי.speed
             עצמי.bonus_left = 0
-        אחרת:
+        אחרת
             עצמי.bonus_left--
-            אם עצמי.bonus_left == 0 אז:
+            אם עצמי.bonus_left == 0
                 paint(עצמי.bonus, Cell.empty)
             סוף
         סוף
@@ -194,7 +194,7 @@ best := load_best()
 סוף
 
 // milliseconds a step takes: less as the snake grows, down to half
-פעולה Game.tick_ms(עצמי) מחזירה שלם:
+פעולה Game.tick_ms(עצמי) מחזירה שלם
     התחל := 115
     אם עצמי.speed == 1 אז: התחל = 160 סוף
     אם עצמי.speed == 3 אז: התחל = 75 סוף
@@ -207,9 +207,9 @@ best := load_best()
 // bottom of the frame and a line of help. Only cells that change are
 // drawn again, so nothing flickers.
 
-פעולה paint(Point p, Cell c):
+פעולה paint(Point p, Cell c)
     סמן(4 + p.x * 2, 2 + p.y)
-    בחר c:
+    בחר c
         מקרה Cell.empty:
             צבע("reset")
             תדפיס("  ")
@@ -233,18 +233,18 @@ best := load_best()
 סוף
 
 // a solid frame with walls; dots without them
-פעולה frame(בוליאני walls):
+פעולה frame(בוליאני walls)
     fill := ". "
-    אם walls אז:
+    אם walls
         צבע("black", "white")
         fill = "  "
-    אחרת:
+    אחרת
         צבע("gray")
     סוף
     edge := fill.שכפל(board_w + 2)
     סמן(2, 1)
     תדפיס(edge)
-    עבור y מ-0 עד לפני board_h בצע:
+    עבור y מ 0 עד לפני board_h
         סמן(2, 2 + y)
         תדפיס(fill)
         סמן(4 + board_w * 2, 2 + y)
@@ -255,41 +255,41 @@ best := load_best()
     צבע("reset")
 סוף
 
-פעולה status(Game g):
+פעולה status(Game g)
     סמן(2, 0)
     צבע("bright_green")
     תדפיס("SNAKE")
     צבע("reset")
     top := מקסימום(best, g.score)
     extra := ""
-    אם g.bonus_left > 0 אז:
+    אם g.bonus_left > 0
         extra = "bonus {g.bonus_left}"
     סוף
     סמן(9, 0)
     תדפיס("  score {g.score:<6} best {top:<6} length {g.body.אורך:<5} {extra:<10}")
 סוף
 
-פעולה help_line(מחרוזת text):
+פעולה help_line(מחרוזת text)
     סמן(2, board_h + 3)
     צבע("gray")
     תדפיס(text + " ".שכפל(מקסימום(0, board_w * 2 + 4 - text.אורך)))
     צבע("reset")
 סוף
 
-פעולה centered(מחרוזת s, שלם w) מחזירה מחרוזת:
+פעולה centered(מחרוזת s, שלם w) מחזירה מחרוזת
     left := מקסימום(0, (w - s.אורך) / 2)
     החזר " ".שכפל(left) + s + " ".שכפל(מקסימום(0, w - s.אורך - left))
 סוף
 
 // a box of text in the middle of the board
-פעולה banner(מחרוזת[] שורות):
+פעולה banner(מחרוזת[] שורות)
     w := מינימום(board_w * 2, 38)
     x := 4 + (board_w * 2 - w) / 2
     y := 2 + (board_h - שורות.אורך - 2) / 2
     צבע("black", "bright_white")
     סמן(x, y)
     תדפיס(" ".שכפל(w))
-    עבור i, l בתוך שורות בצע:
+    עבור i, l בתוך שורות
         סמן(x, y + 1 + i)
         תדפיס(centered(l, w))
     סוף
@@ -298,18 +298,18 @@ best := load_best()
     צבע("reset")
 סוף
 
-פעולה draw_game(Game g):
+פעולה draw_game(Game g)
     נקה()
     frame(g.walls)
-    עבור i, p בתוך g.body בצע:
-        אם i == 0 אז:
+    עבור i, p בתוך g.body
+        אם i == 0
             paint(p, Cell.head)
-        אחרת:
+        אחרת
             paint(p, Cell.body)
         סוף
     סוף
     paint(g.food, Cell.food)
-    אם g.bonus_left > 0 אז:
+    אם g.bonus_left > 0
         paint(g.bonus, Cell.bonus)
     סוף
     status(g)
@@ -318,17 +318,17 @@ best := load_best()
 
 // ---------- screens ----------
 
-פעולה speed_name(שלם s) מחזירה מחרוזת:
-    בחר s:
+פעולה speed_name(שלם s) מחזירה מחרוזת
+    בחר s
         מקרה 1: החזר "slow"
         מקרה 3: החזר "fast"
         מקרה אחר: החזר "normal"
     סוף
 סוף
 
-פעולה menu_line(שלם at, שלם row, מחרוזת name, מחרוזת ערך):
+פעולה menu_line(שלם at, שלם row, מחרוזת name, מחרוזת ערך)
     סמן(4 + (board_w * 2 - 21) / 2, 8 + at)
-    אם at == row אז:
+    אם at == row
         צבע("black", "bright_green")
     סוף
     תדפיס(" {name:<7}< {centered(ערך, 8)} > ")
@@ -336,9 +336,9 @@ best := load_best()
 סוף
 
 // the start screen; false when the player wants to stop
-פעולה title() מחזירה בוליאני:
+פעולה title() מחזירה בוליאני
     row := 0
-    כל עוד אמת בצע:
+    כל עוד אמת
         נקה()
         frame(chosen_walls)
         x := 4 + (board_w * 2 - 25) / 2
@@ -365,56 +365,56 @@ best := load_best()
         help_line("up, down: choose   left, right: change")
 
         k := מקש()
-        אם k == "up" או k == "w" או k == "down" או k == "s" או k == "tab" אז:
+        אם k == "up" או k == "w" או k == "down" או k == "s" או k == "tab"
             row = 1 - row
-        אחרת אם k == "left" או k == "a" או k == "right" או k == "d" אז:
-            אם row == 1 אז:
+        אחרת אם k == "left" או k == "a" או k == "right" או k == "d"
+            אם row == 1
                 chosen_walls = לא chosen_walls
-            אחרת אם k == "left" או k == "a" אז:
+            אחרת אם k == "left" או k == "a"
                 chosen_speed = מקסימום(1, chosen_speed - 1)
-            אחרת:
+            אחרת
                 chosen_speed = מינימום(3, chosen_speed + 1)
             סוף
-        אחרת אם k == "enter" או k == " " אז:
+        אחרת אם k == "enter" או k == " "
             החזר אמת
-        אחרת אם k == "q" או k == "esc" או k == "" אז:
+        אחרת אם k == "q" או k == "esc" או k == ""
             החזר שקר
         סוף
     סוף
     החזר שקר
 סוף
 
-פעולה play(משנה Game g):
+פעולה play(משנה Game g)
     draw_game(g)
     next := שעון() + 700_000_000      // a moment to get ready
-    כל עוד לא g.over בצע:
+    כל עוד לא g.over
         // keys, until it's time for the next step
-        כל עוד לא g.over וגם שעון() < next בצע:
+        כל עוד לא g.over וגם שעון() < next
             k := מקש(שלם((next - שעון() + 999_999) / 1_000_000))
-            אם k == "" אז:
+            אם k == ""
                 // the time is up, or the input has ended (a file or a pipe)
-                אם שעון() < next אז:
+                אם שעון() < next
                     השהה(שלם((next - שעון()) / 1_000_000))
                 סוף
-            אחרת אם k == "up" או k == "w" אז:
+            אחרת אם k == "up" או k == "w"
                 g.steer(Dir.up)
-            אחרת אם k == "down" או k == "s" אז:
+            אחרת אם k == "down" או k == "s"
                 g.steer(Dir.down)
-            אחרת אם k == "left" או k == "a" אז:
+            אחרת אם k == "left" או k == "a"
                 g.steer(Dir.left)
-            אחרת אם k == "right" או k == "d" אז:
+            אחרת אם k == "right" או k == "d"
                 g.steer(Dir.right)
-            אחרת אם k == "p" או k == " " אז:
+            אחרת אם k == "p" או k == " "
                 banner(["paused", "", "press a key to go on"])
                 מקש()
                 draw_game(g)
                 next = שעון() + 400_000_000
-            אחרת אם k == "q" או k == "esc" אז:
+            אחרת אם k == "q" או k == "esc"
                 g.gave_up = אמת
                 g.over = אמת
             סוף
         סוף
-        אם לא g.over אז:
+        אם לא g.over
             g.step()
             status(g)
             // a slow terminal makes the game slower, not jumpy
@@ -424,19 +424,19 @@ best := load_best()
 סוף
 
 // what's next: 0 play again, 1 the start screen, 2 stop
-פעולה game_over(Game g) מחזירה שלם:
-    אם לא g.won וגם לא g.gave_up אז:
+פעולה game_over(Game g) מחזירה שלם
+    אם לא g.won וגם לא g.gave_up
         paint(g.body[0], Cell.crash)
     סוף
     status(g)
     first := "game over"
-    אם g.won אז:
+    אם g.won
         first = "the board is full: you win!"
-    אחרת אם g.gave_up אז:
+    אחרת אם g.gave_up
         first = "you gave up"
     סוף
     second := "{g.score} points"
-    אם g.score > best אז:
+    אם g.score > best
         best = g.score
         כתוב_קובץ(BEST_FILE, "{best}\n")
         second += ", a new best!"
@@ -445,7 +445,7 @@ best := load_best()
     כל עוד מקש(0) != "" בצע:סוף           // keys pressed while crashing don't count
     banner([first, "", second, "", "enter: again   m: menu   q: quit"])
     help_line("")
-    כל עוד אמת בצע:
+    כל עוד אמת
         k := מקש()
         אם k == "enter" או k == " " או k == "r" אז: החזר 0 סוף
         אם k == "m" או k == "esc" אז: החזר 1 סוף
@@ -454,8 +454,8 @@ best := load_best()
     החזר 2
 סוף
 
-פעולה load_best() מחזירה שלם:
-    אם קובץ_קיים(BEST_FILE) אז:
+פעולה load_best() מחזירה שלם
+    אם קובץ_קיים(BEST_FILE)
         s := קרא_קובץ(BEST_FILE).קצץ()
         אם s.הוא_שלם() אז: החזר שלם(s) סוף
     סוף
@@ -466,14 +466,14 @@ best := load_best()
 
 הסתר_סמן()
 playing := title()
-כל עוד playing בצע:
+כל עוד playing
     game := Game(width = board_w, height = board_h, speed = chosen_speed, walls = chosen_walls)
     game.setup()
     play(game)
     choice := game_over(game)
-    אם choice == 1 אז:
+    אם choice == 1
         playing = title()
-    אחרת אם choice == 2 אז:
+    אחרת אם choice == 2
         playing = שקר
     סוף
 סוף

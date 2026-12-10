@@ -1,5 +1,5 @@
 // The Hebrew front end. A .heb file is lexed like any other, then its words
-// are turned into the tokens the parser already knows: `אם … אז:` is `if … {`,
+// are turned into the tokens the parser already knows: `אם …` (+ line end) is `if … {`,
 // `סוף` is `}`, `תדפיס` is `print`. Everything after the parser is shared.
 //
 // The same pass also writes down what each Hebrew word is in English, so a
@@ -562,12 +562,15 @@ impl<'a> Rw<'a> {
             self.name(w, sp);
             return;
         }
-        if self.for_state == 2 && (w == "מ" || w.starts_with("מ־")) {
+        // מ1 (nothing between): a number glued to מ
+        let glued = w.strip_prefix("מ").filter(|r| r.starts_with(|c: char| c.is_ascii_digit()));
+        if self.for_state == 2 && (w == "מ" || w.starts_with("מ־") || glued.is_some()) {
             self.for_state = 0;
             self.i += 1;
-            if let Some(rest) = w.strip_prefix("מ־") {
-                // מ־1 with a real maqaf is one word: read what's after it
-                let off = sp.lo as usize + "מ־".len();
+            let split = w.strip_prefix("מ־").map(|r| (r, "מ־".len())).or(glued.map(|r| (r, "מ".len())));
+            if let Some((rest, skip)) = split {
+                // מ־1 (a real maqaf) or מ1 is one word: read what's after מ
+                let off = sp.lo as usize + skip;
                 self.edit(sp.lo, off as u32, "in ");
                 self.out.push(tok(Tok::In, sp));
                 let (mut more, _) = Lexer::new(rest, self.file, off).run();
@@ -838,6 +841,17 @@ pub fn to_hebrew(text: &str) -> Result<String, Vec<Diag>> {
     Ok(apply(text, edits))
 }
 
+/// Whether nothing but spaces or a comment follows `at` on its line (the
+/// lexer drops line ends after `{`, so this looks at the text).
+fn ends_line(text: &str, at: u32, next: Option<&Token>) -> bool {
+    let hi = next.map(|t| t.span.lo as usize).unwrap_or(text.len()).min(text.len());
+    let lo = (at as usize).min(hi);
+    match next {
+        None | Some(Token { tok: Tok::Eof, .. }) => true,
+        _ => text.get(lo..hi).map_or(false, |gap| gap.contains('\n')),
+    }
+}
+
 fn he_edits(text: &str, toks: &[Token], edits: &mut Vec<Edit>) {
     let mut pending: Option<Kind> = None;
     let mut ins: Vec<(usize, bool)> = vec![]; // `in` tokens: (index, a range?)
@@ -897,13 +911,8 @@ fn he_edits(text: &str, toks: &[Token], edits: &mut Vec<Edit>) {
             Tok::In => {
                 let range = ins.iter().find(|(k, _)| *k == i).map(|(_, r)| *r).unwrap_or(false);
                 if range {
-                    let next = span(i + 1);
-                    if matches!(toks[i + 1].tok, Tok::Minus) {
-                        push(edits, sp.lo, sp.hi, "מ");
-                    } else {
-                        // `in 1` → `מ-1`
-                        push(edits, sp.lo, next.lo, "מ-");
-                    }
+                    // `in 1` → `מ 1` (no dash needed)
+                    push(edits, sp.lo, sp.hi, "מ");
                 } else {
                     push(edits, sp.lo, sp.hi, "בתוך");
                 }
@@ -916,11 +925,15 @@ fn he_edits(text: &str, toks: &[Token], edits: &mut Vec<Edit>) {
             Tok::LBrace => {
                 let k = pending.take().unwrap_or(Kind::Brace);
                 let prev = span(i.saturating_sub(1));
+                // the block goes on the next line: the header's line end opens it,
+                // so no אז: / בצע: / : is written
+                let line_end = ends_line(text, sp.hi, toks.get(i + 1));
                 match k {
+                    Kind::Else | Kind::Brace => {}
+                    _ if line_end => push(edits, prev.hi, sp.hi, ""),
                     Kind::If => push(edits, sp.lo, sp.hi, "אז:"),
                     Kind::While | Kind::For => push(edits, sp.lo, sp.hi, "בצע:"),
                     Kind::Fn | Kind::Struct | Kind::Enum | Kind::Switch => push(edits, prev.hi, sp.hi, ":"),
-                    Kind::Else | Kind::Brace => {}
                 }
             }
             Tok::RBrace => {
@@ -937,7 +950,8 @@ fn he_edits(text: &str, toks: &[Token], edits: &mut Vec<Edit>) {
                         continue;
                     }
                     if toks.get(j + 1).map(|t| &t.tok) == Some(&Tok::LBrace) {
-                        push(edits, sp.lo, toks[j + 1].span.hi, "אחרת:");
+                        let line_end = ends_line(text, toks[j + 1].span.hi, toks.get(j + 2));
+                        push(edits, sp.lo, toks[j + 1].span.hi, if line_end { "אחרת" } else { "אחרת:" });
                         i = j + 2;
                         continue;
                     }

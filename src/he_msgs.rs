@@ -157,7 +157,7 @@ fn phrase_known(w: &str) -> Option<&'static str> {
         "`case`, `default` or `}`" => "`מקרה`, `מקרה אחר` או `סוף`",
         "`fn`" => "`פעולה`",
         "`in`" => "`בתוך`",
-        "`{`" => "פתיחת בלוק (אז: / בצע: / :)",
+        "`{`" => "סוף השורה (שם מתחיל הבלוק)",
         "a field name after its type, like: int hp" => "שם שדה אחרי הסוג שלו, כמו: שלם חיים",
         "a file to include" => "קובץ לכלול",
         "a function name" => "שם של פעולה",
