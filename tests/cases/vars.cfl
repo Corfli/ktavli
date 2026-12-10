@@ -1,0 +1,16 @@
+x := 5
+int.long big := 5000000000
+unsigned int u := 7
+c := 'A'
+char h := 'א'
+s := "shalom"
+ok := true
+byte b := 255
+int.short sh := -300
+print(x, big, u, c, h, s, ok, b, sh)
+y := 3000000000
+print(y)
+int z
+print(z)
+string empty
+print("[{empty}]")

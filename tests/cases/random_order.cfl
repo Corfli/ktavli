@@ -1,0 +1,6 @@
+// exit: 1
+// expect: random(a, b) needs a to be at most b
+// expect: random_order.cfl:6:7
+lo := 5
+print(random(lo, lo))
+print(random(lo, 1))

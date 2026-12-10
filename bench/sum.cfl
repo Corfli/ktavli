@@ -1,0 +1,5 @@
+int.long total := 0
+for i in 0..300000000 {
+    total += i % 7
+}
+print(total)

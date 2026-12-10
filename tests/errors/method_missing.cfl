@@ -1,0 +1,11 @@
+// expect: Point has no method `.grwo()`
+// expect: did you mean `.grow()`?
+// expect: Point has no method `.close()`
+// expect: Point has: grow
+struct Point { int x; int y }
+fn Point.grow(mut self) {
+    self.x++
+}
+p := Point(1, 2)
+p.grwo()
+p.close()

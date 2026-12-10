@@ -1,0 +1,3 @@
+// expect: .join() works on string[], not int[]
+xs := [1, 2]
+print(xs.join(","))

@@ -1,0 +1,4 @@
+// the program's own timer, used from another file
+include lap.cfl
+measure()
+print(timer.output != "", timer.ns >= 0)

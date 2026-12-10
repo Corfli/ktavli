@@ -1,0 +1,7 @@
+// expect: can't use < on Point
+// expect: can't compare int[] with string[]
+struct Point { int x; int y }
+print(Point(1, 2) < Point(1, 2))
+xs := [1]
+ys := ["a"]
+print(xs == ys)

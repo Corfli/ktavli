@@ -1,0 +1,5 @@
+// expect: Point[] sorts by one of its fields
+// expect: like: .sort_by(x)
+struct Point { int x; int y }
+ps := [Point(2, 1), Point(1, 2)]
+ps.sort()

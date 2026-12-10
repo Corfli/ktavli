@@ -1,0 +1,2 @@
+// expect: `nope` doesn't exist
+print(nope)

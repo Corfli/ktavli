@@ -1,0 +1,11 @@
+// where an item first is in a list, or -1
+xs := [5, 7, 9, 7]
+print(xs.find(7), xs.find(4), xs.contains(9), xs.contains(1))
+names := ["noa", "dan"]
+print(names.find("dan"), names.find("x"), names.contains("noa"))
+struct P { int x; int y }
+ps := [P(1, 2), P(3, 4)]
+print(ps.find(P(3, 4)), ps.contains(P(9, 9)))
+byte[] bs := [1, 2, 3]
+double[] ds := [0.5, 1.5]
+print(bs.find(3), ds.find(1.5), "abc".find("c"))

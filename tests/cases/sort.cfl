@@ -1,0 +1,43 @@
+// sort, string order, for i, x
+nums := [5, -3, 9, 0, -3, 12, 1]
+nums.sort()
+print(nums)
+names := ["noa", "Dan", "tal", "avi", "", "נועה", "dana", "dan"]
+names.sort()
+print(names)
+big := [unsigned int.long(18446744073709551615), 0, 7]
+big.sort()
+print(big)
+letters := ['c', 'a', 'ש', 'b']
+letters.sort()
+print(letters, [true, false, true].len)
+flags := [true, false, true]
+flags.sort()
+print(flags)
+int[] empty
+empty.sort()
+one := [42]
+one.sort()
+print(empty, one)
+
+print("apple" < "banana", "b" > "abc", "abc" < "abcd", "x" <= "x", "Z" < "a", "" < "a")
+
+for i, n in ["zero", "one", "two"] {
+    print(i, n)
+}
+// a big shuffled list ends up in order
+int[] xs
+int v := 7
+for i in 0..20000 {
+    v = (v * 1103515245 + 12345) % 1000000
+    if v < 0 { v = -v }
+    xs.add(v)
+}
+xs.sort()
+ok := true
+for i, x in xs {
+    if i > 0 and xs[i - 1] > x {
+        ok = false
+    }
+}
+print(xs.len, ok)

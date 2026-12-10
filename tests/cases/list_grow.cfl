@@ -1,0 +1,62 @@
+// lists growing past a megabyte: their pages move to a bigger place
+// (Linux mremap) or get more pages right after (Windows) instead of being
+// copied; every item size, strings, copies, and a freed list's room reused
+fn check_ints(int n) -> string {
+    int[] a := []
+    int.long[] b := []
+    byte[] c := []
+    int.short[] d := []
+    for i in 0..n {
+        a.add(i * 7 - 1000)
+        b.add(i * 1000003)
+        c.add(byte(i % 251))
+        d.add(int.short(i % 30000 - 15000))
+    }
+    int.long sa := 0
+    int.long sb := 0
+    int.long sc := 0
+    int.long sd := 0
+    for i in 0..n {
+        sa += a[i] * (i % 13)
+        sb += b[i] % 1000
+        sc += c[i]
+        sd += d[i]
+    }
+    return "{n}: {a.len} {sa} {sb} {sc} {sd} {a[n - 1]} {b[n / 2]} {c[n / 3]} {d[n - 7]}"
+}
+
+print(check_ints(10))
+print(check_ints(300000))
+print(check_ints(1200000))
+
+// strings: 16 bytes an item
+string[] names := []
+for i in 0..150000 {
+    names.add("n{i}")
+}
+print(names.len, names[0], names[77777], names[149999])
+
+// a copy made while big, then both keep growing on their own
+int[] xs := []
+for i in 0..400000 {
+    xs.add(i)
+}
+ys := xs
+for i in 0..400000 {
+    xs.add(-i)
+    ys.add(i * 2)
+}
+print(xs.len, ys.len, xs[399999], xs[400001], ys[400001], ys[799999])
+
+// emptied lists, then grown again into the room the old ones left
+for round in 0..3 {
+    int.long[] zs := []
+    for i in 0..(200000 * (round + 1)) {
+        zs.add(i + round)
+    }
+    int.long t := 0
+    for z in zs {
+        t += z
+    }
+    print(round, zs.len, t)
+}

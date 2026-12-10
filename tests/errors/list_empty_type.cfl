@@ -1,0 +1,3 @@
+// expect: can't tell what this empty list holds
+// expect: int[] scores := []
+xs := []

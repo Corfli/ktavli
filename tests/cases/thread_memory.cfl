@@ -1,0 +1,37 @@
+// threads started and awaited over and over: each new one gets the memory
+// the last ones left, and the program's own work uses it after
+fn churn(int id, int n) -> string {
+    string[] ws := []
+    total := 0
+    for i in 0..n {
+        ws.add("w{id}-{i}")
+        if ws.len > 16 {
+            total += ws.join(",").len
+            ws.clear()
+        }
+    }
+    return "{id}:{total}"
+}
+
+fn nested(int id) -> int {
+    a := thread churn(id, 100)
+    b := thread churn(id + 1, 100)
+    return (await a).len + (await b).len
+}
+
+for round in 0..300 {
+    a := thread churn(round, 200)
+    b := thread nested(round)
+    // c goes away unawaited: that waits for it
+    c := thread churn(round + 2, 50)
+    x := await a
+    y := await b
+    if round % 100 == 0 {
+        print(x, y)
+    }
+}
+string[] items := []
+for k in 0..20000 {
+    items.add("item {k}")
+}
+print(items.len, items[19999])

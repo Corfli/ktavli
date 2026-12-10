@@ -1,0 +1,17 @@
+fn gcd(int a, int b) -> int {
+    int x := a
+    int y := b
+    while y != 0 {
+        t := x % y
+        x = y
+        y = t
+    }
+    return x
+}
+int.long total := 0
+for i in 1 to 2000 {
+    for j in 1 to 2000 {
+        total += gcd(i, j)
+    }
+}
+print(total)

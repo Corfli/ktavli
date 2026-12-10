@@ -1,0 +1,3 @@
+Line(a = Point(x = 1, y = 2), b = Point(x = 0, y = 5), marks = [3, 4], tags = ["x"])
+[3, 4] [3, 4, 5]
+Shape(edge = Line(a = Point(x = 0, y = 0), b = Point(x = 0, y = 5), marks = [3, 4], tags = ["x"]), more = [Line(a = Point(x = 1, y = 2), b = Point(x = 0, y = 5), marks = [3, 4], tags = ["x"]), Line(a = Point(x = 1, y = 2), b = Point(x = 9, y = 9), marks = [3, 4], tags = ["x"])])

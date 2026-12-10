@@ -1,0 +1,4 @@
+// expect: `xs` is a read-only parameter
+fn f(int[] xs) {
+    xs.add(1)
+}

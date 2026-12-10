@@ -1,0 +1,70 @@
+// divides in loops whose results don't go round (float_divides)
+fn divs(int n) -> int {
+    int hits := 0
+    for d in -9 to 9 {
+        if d == 0 {
+            continue
+        }
+        if n % d == 0 {
+            hits += d
+        }
+        hits += n / d - n % d
+    }
+    return hits
+}
+// Euclid's loop, any signs (skip_first_rem)
+fn gcd(int a, int b) -> int {
+    int x := a
+    int y := b
+    while y != 0 {
+        t := x % y
+        x = y
+        y = t
+    }
+    return x
+}
+// sums that are put together again (shorten_chains)
+fn mix(int n) -> int {
+    int h := 7
+    for i in 0..n {
+        h = h * 31 + i - (h >> 3) + 5
+        h = h ^ (h << 3)
+    }
+    return h
+}
+struct Box {
+    int a
+    string s
+}
+fn many(int n) -> int {
+    Box[] bs := []
+    for i in 0..n {
+        bs.add(Box(i, "#{i}"))
+    }
+    int t := 0
+    for b in bs {
+        t += b.a + b.s.len
+    }
+    return t
+}
+for n in [0, 1, 7, -7, 36, -36, 2147483647, -2147483647, 1000000007, 720720] {
+    print(n, divs(n))
+}
+int g := 0
+for a in -13 to 13 {
+    for b in -13 to 13 {
+        g = g * 7 + gcd(a, b)
+    }
+}
+int g2 := 0
+for b in 0 to 13 {
+    for a in -13 to 13 {
+        g2 = g2 * 5 + gcd(a, b)
+    }
+}
+print(g2)
+print(g, gcd(0, 5), gcd(5, 0), gcd(-4, 6), gcd(4, -6), gcd(2147483647, 2147483646))
+print(mix(0), mix(1), mix(1000), mix(100000))
+print(many(10), many(200000))
+ts := [thread many(150000), thread many(150000), thread many(10)]
+print(await ts)

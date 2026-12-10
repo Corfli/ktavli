@@ -1,0 +1,6 @@
+// exit: 1
+// expect: this text isn't a whole number that fits in int
+// expect: parse_bad.cfl:6:7
+print(int("12"))
+s := "12x"
+print(int(s))

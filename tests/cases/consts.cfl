@@ -1,0 +1,9 @@
+const MAX := 100
+const NAME := "corfli"
+const HALF := MAX / 2
+print(MAX, NAME, HALF)
+v := 50
+switch v {
+    case HALF: print("half")
+    default: print("no")
+}

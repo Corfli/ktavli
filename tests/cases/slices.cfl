@@ -1,0 +1,51 @@
+struct P { int x; string tag }
+
+s := "hello, world"
+print(s[0], s[7], s[s.len - 1])
+print(s.slice(0, 5), "|", s.slice(7, s.len), "|", s.slice(7, 100), "|", s.slice(-3, 2), "|", s.slice(5, 2), "|")
+he := "שלום עולם"
+print(he.len, he[0], he[4], he.slice(5, 9), he.slice(0, 4).len)
+mixed := "héllo"
+print(mixed[1], mixed.slice(1, 3), mixed.slice(2, 5))
+int vowels := 0
+for i in 0..s.len {
+    c := s[i]
+    if c == 'o' or c == 'e' {
+        vowels++
+    }
+}
+print(vowels, "{s}!"[12], s.slice(0, 5).upper())
+
+xs := [10, 20, 30, 40, 50]
+print(xs.slice(1, 3), xs.slice(3, 99), xs.slice(-1, 1), xs.slice(4, 2), xs)
+names := ["noa", "dan", "tal"]
+part := names.slice(1, 3)
+part[0] = "DAN"
+print(part, names)
+ps := [P(1, "a"), P(2, "b"), P(3, "c")]
+mid := ps.slice(1, 2)
+mid[0].x = 99
+print(mid, ps[1].x)
+
+xs.reverse()
+print(xs)
+names.reverse()
+print(names)
+bs := [byte(1), byte(2), byte(3), byte(4)]
+bs.reverse()
+shorts := [int.short(5), int.short(-6)]
+shorts.reverse()
+ds := [1.5, 2.5, 3.5]
+ds.reverse()
+ps.reverse()
+print(bs, shorts, ds, ps[0])
+int[] one := [7]
+one.reverse()
+int[] none
+none.reverse()
+print(one, none)
+
+struct Bag { int[] items }
+b := Bag([1, 2, 3])
+b.items.reverse()
+print(b, b.items.slice(0, 2))

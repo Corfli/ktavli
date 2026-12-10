@@ -1,0 +1,6 @@
+// expect: `p` is a read-only parameter
+// expect: write mut before its type: mut Point p
+struct Point { int x; int y }
+fn push(Point p) {
+    p.x += 1
+}

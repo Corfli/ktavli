@@ -1,0 +1,10 @@
+// expect: self can't change in this method
+// expect: write mut self: fn Point.reset(mut self, ...)
+// expect: a method can change self's fields, not replace self
+struct Point { int x; int y }
+fn Point.reset(self) {
+    self.x = 0
+}
+fn Point.swap(mut self) {
+    self = Point(self.y, self.x)
+}

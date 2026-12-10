@@ -1,0 +1,68 @@
+// threads give back lists, structs and enums; unread results are freed
+struct Stats {
+    int count
+    int.long sum
+    string label
+    int[] top
+}
+enum Kind { Small, Big }
+
+fn evens(int n) -> int[] {
+    int[] out := []
+    for i in 0..n {
+        if i % 2 == 0 {
+            out.add(i)
+        }
+    }
+    return out
+}
+
+fn stats(int[] xs, string name) -> Stats {
+    s := Stats(label = name)
+    for x in xs {
+        s.count += 1
+        s.sum += x
+    }
+    s.top = xs.slice(0, 3)
+    return s
+}
+
+fn words(string text) -> string[] {
+    return text.words()
+}
+
+fn kind(int n) -> Kind {
+    if n > 10 {
+        return Kind.Big
+    }
+    return Kind.Small
+}
+
+a := thread evens(10)
+b := thread stats([5, 6, 7, 8], "four")
+c := thread words("one two three")
+k := thread kind(50)
+print(await a)
+print(await b)
+print(await c)
+print(await k)
+
+thread Stats[] all := []
+for i in 1 to 3 {
+    all.add(thread stats(evens(i * 4), "s{i}"))
+}
+for s in await all {
+    print(s.label, s.sum)
+}
+thread Kind[] kinds := [thread kind(1), thread kind(20)]
+print(await kinds)
+
+// results nobody reads are freed
+for r in 0..300 {
+    x := thread evens(100)
+    y := thread stats([1, 2, 3], "x{r}")
+    z := thread words("a b c")
+    if r == 299 {
+        print((await x).len, (await y).label, await z)
+    }
+}

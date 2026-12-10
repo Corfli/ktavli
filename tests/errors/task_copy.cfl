@@ -1,0 +1,6 @@
+// expect: `t` is a task; what it gives back comes from await
+async fn f() -> int {
+    return 1
+}
+t := f()
+u := t

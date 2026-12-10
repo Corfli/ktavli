@@ -1,0 +1,81 @@
+struct Point {
+    int x
+    int y
+}
+
+struct Player {
+    string name
+    int hp := 100
+    double speed := 1.5
+    bool alive := true
+    Point pos
+    string[] items
+    char mark := 'p'
+    byte level
+}
+
+fn moved(Point p, int dx) -> Point {
+    return Point(p.x + dx, p.y)
+}
+
+fn hurt(mut Player p, int dmg) {
+    p.hp -= dmg
+    if p.hp <= 0 {
+        p.alive = false
+    }
+}
+
+fn describe(Player p) -> string {
+    return "{p.name} at {p.pos.x},{p.pos.y} with {p.hp} hp"
+}
+
+fn spawn(string name) -> Player {
+    return Player(name = name, pos = Point(3, 4))
+}
+
+a := Point(1, 2)
+b := Point(y = 5, x = 7)
+Point origin
+print(a, b, origin)
+print(a.x + b.y, moved(a, 10))
+
+p := Player(name = "noa")
+print(p)
+p.pos.x = 10
+p.pos.y += 2
+p.items = ["sword"]
+p.name += "!"
+p.level++
+p.speed *= 2
+print(p.name, p.pos, p.items, p.level, p.speed)
+
+// copies are separate
+q := p
+q.name = "dan"
+q.pos.x = -1
+print(p.name, p.pos.x, q.name, q.pos.x)
+
+hurt(q, 30)
+print(q.hp, q.alive)
+hurt(q, 80)
+print(q.hp, q.alive)
+print(describe(p))
+
+// fields of a struct that's made just for them
+print(spawn("tal").name, spawn("gil").pos.y, "{spawn("x").pos}")
+names := spawn("roni").items
+print(names.len)
+
+// a struct value inside a struct value
+inner := p.pos
+inner.x = 99
+print(inner.x, p.pos.x)
+
+// many made and dropped: no leak
+int total := 0
+for i in 0..200000 {
+    t := Player(name = "p{i}", pos = Point(i, i))
+    t.items = ["a", "b"]
+    total += t.pos.x % 7 + t.name.len
+}
+print(total)

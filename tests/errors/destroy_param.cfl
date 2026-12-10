@@ -1,0 +1,2 @@
+// expect: belongs to the caller
+fn f(string s) { s.destroy() }

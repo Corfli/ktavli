@@ -1,0 +1,3 @@
+// expect: `s` is a read-only parameter
+fn f(string s) { s = "x" }
+f("a")

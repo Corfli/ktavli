@@ -1,0 +1,5 @@
+// exit: 1
+// expect: error: dividing by zero
+a := 10
+b := 0
+print(a / b)

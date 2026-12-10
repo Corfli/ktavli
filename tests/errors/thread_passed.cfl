@@ -1,0 +1,9 @@
+// expect: `t` is a thread; what it gives back comes from await
+fn work() -> int {
+    return 1
+}
+fn show(int x) {
+    print(x)
+}
+t := thread work()
+show(t)

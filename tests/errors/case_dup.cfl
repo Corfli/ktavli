@@ -1,0 +1,6 @@
+// expect: this case is already handled
+v := 1
+switch v {
+    case 1: print("a")
+    case 1: print("b")
+}

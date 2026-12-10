@@ -1,0 +1,32 @@
+// string methods
+name := "  Noa Levi  "
+print("[{name.trim()}]")
+print(name.trim().upper(), name.trim().lower())
+print("שלום World".upper())          // only a-z change
+print("[{"   ".trim()}]", "[{"".trim()}]", "[{"x".trim()}]")
+print("\t tabs and new lines \n".trim())
+
+s := "the cat sat on the mat"
+print(s.contains("cat"), s.contains("dog"), s.contains(""))
+print(s.starts_with("the"), s.starts_with("cat"), s.ends_with("mat"), s.ends_with("the mat!"))
+print(s.find("the"), s.find("on"), s.find("dog"))
+print("אבג-דה".find("דה"))            // counted in letters, not bytes
+print(s.replace("at", "og"))
+print(s.replace("the ", ""))
+print("aaa".replace("a", "bb"), "abc".replace("", "x"), "abc".replace("z", "y"))
+print("ab".repeat(3), "[{"x".repeat(0)}]", "[{"x".repeat(-2)}]", "-".repeat(10))
+
+// on values made on the spot, and in conditions
+word := "Hello"
+if (word + " there").lower().starts_with("hello") {
+    print("greeting")
+}
+int.long n := 2
+print("=".repeat(n * 2) + ">")
+count := 0
+text := "one two three two one"
+while text.contains("two") {
+    text := text.replace("two", "2")
+    count += 1
+}
+print(text, count)

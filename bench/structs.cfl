@@ -1,0 +1,29 @@
+struct P {
+    double x
+    double y
+    double vx
+    double vy
+}
+P[] ps := []
+for i in 0..100000 {
+    ps.add(P(double(i % 100), double(i % 37), 1.0 + double(i % 7) * 0.5, -0.5 + double(i % 11) * 0.1))
+}
+for step in 0..100 {
+    for k in 0..ps.len {
+        ps[k].x += ps[k].vx * 0.01
+        ps[k].y += ps[k].vy * 0.01
+        if ps[k].x > 100.0 {
+            ps[k].vx = -ps[k].vx
+        }
+        if ps[k].y < 0.0 {
+            ps[k].vy = -ps[k].vy
+        }
+    }
+}
+sx := 0.0
+sy := 0.0
+for p in ps {
+    sx += p.x
+    sy += p.y
+}
+print(sx, sy)

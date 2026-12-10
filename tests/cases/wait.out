@@ -1,0 +1,12 @@
+wait(30) waited 30 ms: true
+100 x wait(0.1) took 10 ms or more: true
+total 240, at the same time: true
+first
+second
+third
+x 1
+y 1
+main
+x 2
+y 2
+main again

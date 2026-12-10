@@ -1,0 +1,82 @@
+struct Point { int x; int y }
+struct Item { string name; int count }
+struct Shape {
+    string name
+    Point[] corners
+}
+struct Node {
+    int value
+    Node[] kids
+}
+
+fn total(Node n) -> int {
+    t := n.value
+    for k in n.kids {
+        t += total(k)
+    }
+    return t
+}
+
+fn make() -> Point[] {
+    return [Point(7, 8), Point(9, 10)]
+}
+
+fn shift(mut Point[] ps, int dx) {
+    for i in 0..ps.len {
+        ps[i].x += dx
+    }
+}
+
+pts := [Point(1, 2), Point(3, 4)]
+pts.add(Point(5, 6))
+print(pts, pts.len)
+print(pts[1].x, pts[2])
+pts[0].x = 10
+pts[1].y += 5
+pts[2].x++
+pts[0] = Point(-1, -1)
+print(pts)
+for i, p in pts {
+    print(i, p.x + p.y)
+}
+shift(pts, 100)
+print(pts[0].x, pts[2].x)
+
+// copies are separate, down to each struct
+copy := pts
+copy[0].x = 7
+print(pts[0].x, copy[0].x)
+
+inv := [Item("rope", 1), Item("map", 2)]
+inv[0].name += "!"
+inv[1].count *= 10
+last := inv.pop()
+print(inv, last)
+inv.insert(0, Item("key", 3))
+removed := inv.remove(1)
+print(inv, removed.name)
+inv.clear()
+print(inv.len)
+Item[] none
+print(none)
+
+s := Shape(name = "tri", corners = [Point(0, 0), Point(4, 0), Point(0, 3)])
+print(s)
+print(s.corners.len, s.corners[2].y)
+
+tree := Node(1, [Node(2, []), Node(3, [Node(4, [])])])
+print(tree)
+print(total(tree))
+
+print(make()[1].x, make()[0])
+
+int sum := 0
+for i in 0..100000 {
+    ps := [Point(i, 1), Point(2, i)]
+    ps.add(Point(3, 3))
+    ps[0].x += 1
+    q := ps
+    q.clear()
+    sum += ps[0].x % 5 + ps.len
+}
+print(sum)

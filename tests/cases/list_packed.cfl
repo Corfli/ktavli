@@ -1,0 +1,40 @@
+// every item type, packed by size (byte[] = 1 byte per item)
+b := [byte(1), byte(200), byte(255)]
+b[1] += 50
+b.add(7)
+b.insert(0, 9)
+print(b, b.pop(), b.remove(0), b, b.contains(255), b.contains(9))
+s := [int.short(-300), int.short(32767)]
+s.add(-32768)
+s.sort()
+print(s, s.contains(-300))
+u := [unsigned int.short(65535), 1]
+u.sort()
+print(u)
+i := [-5, 2147483647, -2147483648]
+i.sort()
+i[0]--
+print(i)
+w := [unsigned int(4294967295), 0]
+w.sort()
+print(w, w.contains(4294967295))
+c := ['z', 'א', 'a']
+c.sort()
+print(c, c.contains('א'), c.pop())
+f := [true, false, false]
+f.sort()
+f[0] = true
+print(f, f.contains(false))
+l := [int.long(-1), 9000000000]
+l.sort()
+print(l)
+// a big byte list uses 1 byte per item
+byte[] big
+for k in 0..3000000 {
+    big.add(byte(k % 256))
+}
+int.long sum := 0
+for x in big {
+    sum += int.long(x)
+}
+print(big.len, sum, big[2999999])

@@ -1,0 +1,6 @@
+// exit: 1
+// expect: this index is outside the string
+// expect: str_index.cfl:6:7
+s := "abc"
+print(s[2])
+print(s[3])

@@ -1,0 +1,29 @@
+// xs.repeat(n): numbers, strings and structs (each copy its own), 0, below 0, empty
+struct P {
+    string name
+    int[] marks
+}
+zeros := [0].repeat(5)
+print(zeros, zeros.len)
+print([1, 2, 3].repeat(3))
+int[] none := []
+print([1, 2].repeat(0), [7].repeat(-2), none.repeat(3))
+words := ["a", "bc"].repeat(3)
+words[0] = "changed"
+print(words)
+ps := [P(name = "x", marks = [1])].repeat(2)
+ps[1].name = "y"
+ps[1].marks.add(2)
+print(ps[0].name, ps[0].marks, ps[1].name, ps[1].marks)
+big := [255].repeat(1000000)
+s := 0
+for v in big {
+    s += v
+}
+print(big.len, s)
+bytes := [byte(7)].repeat(9)
+print(bytes)
+// the declared type reaches the literal
+byte[] zeros := [0].repeat(3)
+zeros[1] = byte(255)
+print(zeros, [1, 2, 3].slice(1, 3))

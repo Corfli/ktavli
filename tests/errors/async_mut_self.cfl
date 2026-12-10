@@ -1,0 +1,7 @@
+// expect: an async method can't change its struct (mut self)
+struct C { int n }
+async fn C.bump(mut self) {
+    self.n += 1
+}
+c := C(n = 1)
+c.bump()

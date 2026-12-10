@@ -1,0 +1,21 @@
+// each run makes its own file (the test runs go at the same time)
+name := "cf_files_{clock()}.tmp"
+print(file_exists(name))
+write_file(name, "first line\n")
+append_file(name, "second line\n")
+append_file(name, "héllo, שלום\n")
+print(file_exists(name))
+text := read_file(name)
+print(text.len, text.lines().len)
+for line in read_file(name).lines() {
+    print("> {line}")
+}
+write_file(name, "")
+print(read_file(name).len, read_file(name) == "")
+// a big file goes through in pieces
+big := "0123456789".repeat(20000)
+write_file(name, big)
+print(read_file(name).len, read_file(name) == big)
+delete_file(name)
+print(file_exists(name))
+print(file_exists("tests"), file_exists("no/such/place"))

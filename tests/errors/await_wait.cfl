@@ -1,0 +1,2 @@
+// expect: wait doesn't need await
+await wait(10)

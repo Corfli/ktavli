@@ -1,0 +1,16 @@
+// reading doubles, and % on doubles
+double price
+input("price: ", price)
+int qty
+input("how many? ", qty)
+total := price * qty
+print("total {total}")
+print(7.5 % 2, -7.5 % 2, 7.5 % -2, 1e20 % 3, 5.0 % 0.0, 10 % 2.5)
+x := 9.25
+x %= 4
+print(x)
+d := 0.0
+while input("more: ", d) {
+    print("got {d}")
+}
+print("done")

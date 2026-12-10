@@ -1,0 +1,71 @@
+struct Point { int x; int y }
+struct Bag {
+    string owner
+    int[] items
+}
+struct Team { Point[] spots; Bag bag }
+
+fn Point.len2(self) -> int {
+    return self.x * self.x + self.y * self.y
+}
+
+fn Point.move(mut self, int dx, int dy) {
+    self.x += dx
+    self.y += dy
+}
+
+fn Point.text(self) -> string {
+    return "({self.x}, {self.y})"
+}
+
+// a method named like a list one: the struct's wins
+fn Bag.add(mut self, int n) {
+    self.items.add(n)
+    self.items.sort()
+}
+
+fn Bag.total(self) -> int {
+    int t := 0
+    for x in self.items {
+        t += x
+    }
+    return t
+}
+
+fn Bag.empty(mut self) {
+    self.items.clear()
+    self.owner += " (empty)"
+}
+
+fn show(Point p) -> string {
+    return "at {p.text()} len2 {p.len2()}"
+}
+
+fn Team.shift(mut self) {
+    for i in 0..self.spots.len {
+        self.spots[i].move(1, 0)
+    }
+}
+
+p := Point(3, 4)
+print(p.len2(), p.text())
+p.move(1, -1)
+print(p, show(p))
+
+ps := [Point(0, 0), Point(5, 5)]
+ps[1].move(dx = 10, dy = 0)
+print(ps[1].text(), ps[0].len2())
+
+b := Bag("noa", [])
+b.add(5)
+b.add(2)
+b.add(9)
+print(b.items, b.total())
+b.empty()
+print(b, b.total())
+
+team := Team([Point(1, 1), Point(2, 2)], Bag("tal", [4]))
+team.shift()
+team.bag.add(1)
+print(team.spots, team.bag.items, team.spots[1].len2())
+print(Point(6, 8).len2())

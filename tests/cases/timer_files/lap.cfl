@@ -1,0 +1,9 @@
+fn measure() {
+    timer.start()
+    n := 0
+    for i in 1 to 100 {
+        n += i
+    }
+    timer.stop()
+    print(n)
+}

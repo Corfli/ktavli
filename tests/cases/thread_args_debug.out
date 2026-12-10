@@ -1,0 +1,5 @@
+450000 45 450500
+top [1, 2] red+big 7
+Shelf(name = "changed", counts = [1, 2, 3])
+1 two [3, 3] 4 changed six 7.5 ["eight"]
+["s0 [0] t0 0", "s1 [1] t1 1", "s2 [2] t2 2"]

@@ -1,0 +1,2 @@
+// expect: `print` is built in; thread starts a function of the program's own
+t := thread print("hi")

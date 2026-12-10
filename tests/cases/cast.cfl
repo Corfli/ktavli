@@ -1,0 +1,7 @@
+// exit: 1
+// expect: this value doesn't fit in byte (0 to 255)
+x := 300
+int.short s := int.short(x)
+print(s, int.long(x) * 2, char(65), int('A'))
+byte b := byte(x)
+print("unreachable")

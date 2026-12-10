@@ -1,0 +1,2 @@
+// expect: expected int, got string
+xs := [1, "two"]

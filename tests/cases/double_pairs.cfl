@@ -1,0 +1,73 @@
+// two doubles side by side worked out the same way go through SSE as a
+// pair (vector.rs pair_doubles); and the cases that must stay apart
+struct Body {
+    double x
+    double y
+    double vx
+    double vy
+}
+
+struct Mixed {
+    int n
+    double a
+    double b
+    string s
+}
+
+Body[] bs := []
+for i in 0..50 {
+    bs.add(Body(double(i), double(i % 7), 0.5 + double(i % 3), -1.25 + double(i % 5)))
+}
+for step in 0..30 {
+    for k in 0..bs.len {
+        bs[k].x += bs[k].vx * 0.1
+        bs[k].y += bs[k].vy * 0.1
+        if bs[k].x > 40.0 {
+            bs[k].vx = -bs[k].vx
+        }
+        if bs[k].y < 0.0 {
+            bs[k].vy = -bs[k].vy
+        }
+    }
+}
+double sx := 0.0
+double sy := 0.0
+for b in bs {
+    sx += b.x
+    sy += b.y
+}
+print(sx, sy, bs[7].x, bs[7].y, bs[7].vx, bs[7].vy)
+
+// the second reads what the first just wrote: not a pair
+Body p := Body(1.0, 2.0, 3.0, 4.0)
+p.x = p.y * 2.0
+p.y = p.x * 3.0
+print(p.x, p.y)
+
+// swapped: x from y, y from x
+Body q := Body(1.5, 2.5, 3.5, 4.5)
+q.x = q.vy + 1.0
+q.y = q.vx + 1.0
+print(q.x, q.y)
+
+// one from another struct, written in between
+Body r := Body(1.0, 1.0, 1.0, 1.0)
+Body t := Body(5.0, 6.0, 7.0, 8.0)
+r.x = t.vx * 2.0 - r.vx
+t.vy = 100.0
+r.y = t.vy * 2.0 - r.vy
+print(r.x, r.y, t.vy)
+
+// division and subtraction, a value used twice, the results used after
+Body u := Body(9.0, 16.0, 3.0, 4.0)
+u.x = (u.x - u.vx) / u.vx
+u.y = (u.y - u.vy) / u.vy
+print(u.x + u.y, u.x * u.y)
+
+// next to an int and a string
+Mixed m := Mixed(3, 1.25, 2.5, "s")
+for i in 0..4 {
+    m.a = m.a * 2.0 + 0.5
+    m.b = m.b * 2.0 + 0.5
+}
+print(m.n, m.a, m.b, m.s)

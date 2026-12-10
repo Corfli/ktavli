@@ -1,0 +1,4 @@
+// expect: was destroyed on line 3
+s := "x"
+s.destroy()
+print(s)

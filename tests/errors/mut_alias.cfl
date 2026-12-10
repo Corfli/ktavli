@@ -1,0 +1,8 @@
+// expect: `team` goes to a mut parameter of `swap_in` too, which could change it while this uses it
+// expect: pass a copy instead: copy := team on the line before, then copy here
+fn swap_in(mut string[] xs, string[] from) {
+    xs = ["new"]
+    print(from)
+}
+team := ["noa", "dan"]
+swap_in(team, team)

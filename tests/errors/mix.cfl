@@ -1,0 +1,2 @@
+// expect: can't use + on string and int
+x := "a" + 5

@@ -1,0 +1,29 @@
+for i in 0..3 { print("a{i}") }
+for i in 1 to 3 { print("b{i}") }
+for c in 'a' to 'e' { print(c) }
+n := 0
+while n < 10 {
+    n++
+    if n == 3 { continue }
+    if n == 6 { break }
+    print("n{n}")
+}
+total := 0
+for i in 0..10 {
+    for j in 0..10 {
+        if j > i { break }
+        total += 1
+    }
+}
+print(total)
+for i in 5..2 { print("never") }
+for i in 3 to 3 { print("once {i}") }
+word := ""
+k := 0
+while true {
+    k++
+    piece := "<{k}>"
+    if k > 3 { break }
+    word += piece
+}
+print(word)

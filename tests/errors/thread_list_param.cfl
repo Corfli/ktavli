@@ -1,0 +1,4 @@
+// expect: a function can't take threads; await them and pass what they gave back
+fn total(thread int[] ts) -> int {
+    return 0
+}

@@ -1,0 +1,28 @@
+fn incl(int a, int b) -> double {
+    double s := 0
+    for i in a to b {
+        double x := i
+        s += 1.0 / (x * x + 1.0)
+    }
+    return s
+}
+fn excl(int a, int b) -> double {
+    double s := 0.5
+    for i in a..b {
+        s -= double(i * 3 - 1) / 7.0
+    }
+    return s
+}
+fn mixed(int n, double k) -> double {
+    double s := 0
+    for i in 0..n {
+        double x := i % 5
+        s += k / (x + 0.25) + double(i) * 0.5
+    }
+    return s
+}
+for n in -2 to 7 {
+    print(incl(1, n), incl(n, 3), excl(0, n), excl(n, 4), mixed(n, 3.5))
+}
+print(incl(-5, 5), excl(-3, 100), mixed(1000, 1.0 / 3.0))
+print(incl(2147483640, 2147483647), excl(1000000, 1000011))

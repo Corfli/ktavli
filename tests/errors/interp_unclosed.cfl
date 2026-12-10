@@ -1,0 +1,8 @@
+// expect: this { in the string is never closed with }
+// expect: interp_unclosed.cfl:7:14
+// expect: (1 error)
+// a missing ]} ends the string at its quote: one error, not three
+quotes := ["a", "b"]
+if quotes.len > 1 {print("ok")}
+else {print("{quotes[0")}
+print("next line is fine")

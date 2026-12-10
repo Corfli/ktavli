@@ -1,0 +1,6 @@
+// expect: `ts` is a list of threads; await ts gives what they gave back, as a list
+fn work(int k) -> int {
+    return k
+}
+thread int[] ts := [thread work(1)]
+copy := ts

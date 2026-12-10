@@ -1,0 +1,21 @@
+// threads writing and reading their own files at the same time
+fn work(int id, int run) -> int {
+    // (each run its own names: the test runs twice at once)
+    path := "thread_files_{run}_{id}.txt"
+    text := ""
+    for k in 0..2000 {
+        text += "{id}:{k}\n"
+    }
+    write_file(path, text)
+    append_file(path, "end\n")
+    back := read_file(path)
+    delete_file(path)
+    return back.lines().len
+}
+
+run := random(0, 1000000000)
+thread int[] ts := []
+for id in 0..4 {
+    ts.add(thread work(id, run))
+}
+print(await ts)

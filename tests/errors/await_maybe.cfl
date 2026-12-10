@@ -1,0 +1,10 @@
+// expect: `t` might be awaited already here
+async fn f() -> int {
+    return 1
+}
+t := f()
+n := 2
+if n > 1 {
+    v := await t
+}
+print(t.done)

@@ -1,0 +1,3 @@
+// expect: is private to
+include other.cfl
+secret()

@@ -1,0 +1,64 @@
+// sums over a whole list go four items a round with SSE (vector.rs):
+// every item size, signed and not, every length around the cut-offs,
+// totals that start above 0
+seed(5)
+
+fn sums(int n) -> string {
+    int[] a := []
+    int.short[] b := []
+    byte[] c := []
+    int.long[] d := []
+    unsigned int[] e := []
+    for i in 0..n {
+        a.add(random(-2147483648, 2147483647))
+        b.add(int.short(random(-32768, 32767)))
+        c.add(byte(random(0, 255)))
+        d.add(random(-4000000000000000000, 4000000000000000000))
+        e.add(unsigned int(random(0, 4294967295)))
+    }
+    int.long sa := 0
+    for i in 0..a.len {
+        sa += a[i]
+    }
+    int.long sb := 7
+    for i in 0..b.len {
+        sb += b[i]
+    }
+    int.long sc := -3
+    for i in 0..c.len {
+        sc += c[i]
+    }
+    int.long sd := 0
+    for i in 0..d.len {
+        sd += d[i]
+    }
+    int.long se := 1
+    for i in 0..e.len {
+        se += e[i]
+    }
+    return "{n}: {sa} {sb} {sc} {sd} {se}"
+}
+
+for n in 0..21 {
+    print(sums(n))
+}
+print(sums(1000))
+print(sums(1003))
+
+// the same list summed twice, and a sum that keeps going after
+int[] xs := []
+for i in 0..37 {
+    xs.add(i * i - 300)
+}
+int.long t := 0
+for r in 0..2 {
+    for i in 0..xs.len {
+        t += xs[i]
+    }
+}
+print(t)
+for i in 0..xs.len {
+    t += xs[i]
+}
+t += 1
+print(t)

@@ -1,0 +1,2 @@
+// expect: the command has to be a string, not int
+term.run(5)

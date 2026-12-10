@@ -1,0 +1,61 @@
+struct Team {
+    string name
+    string[] players
+    int[] scores
+}
+struct League { Team[] teams }
+struct Node {
+    int value
+    Node[] kids
+}
+
+fn join_team(mut Team t, string who) {
+    t.players.add(who)
+}
+
+t := Team(name = "red")
+t.players.add("noa")
+t.players.add("dan")
+t.players.insert(0, "tal")
+t.scores.add(3)
+t.scores.add(5)
+t.scores[0] += 10
+t.players[1] += "!"
+print(t)
+print(t.players.pop(), t.players.remove(0), t.players)
+t.scores.sort()
+print(t.scores)
+t.scores.clear()
+print(t.scores.len)
+
+// lists in structs in lists
+lg := League([Team(name = "a"), Team(name = "b")])
+for i in 0..20 {
+    lg.teams[i % 2].scores.add(i)
+}
+lg.teams[1].players.add("zed")
+lg.teams[0].name += "lpha"
+print(lg.teams[0].name, lg.teams[0].scores.len, lg.teams[1].scores[9], lg.teams[1].players)
+
+join_team(t, "gil")
+print(t.players)
+
+names := ["a", "b"]
+names[1] += "c"
+i := 0
+names[i] += "z"
+print(names)
+
+// a tree grows where it is
+root := Node(1, [])
+root.kids.add(Node(2, []))
+root.kids[0].kids.add(Node(3, []))
+root.kids[0].kids[0].value = 30
+print(root)
+
+// adding to a list in a struct doesn't copy it
+big := Team(name = "big")
+for k in 0..200000 {
+    big.scores.add(k)
+}
+print(big.scores.len, big.scores[199999])

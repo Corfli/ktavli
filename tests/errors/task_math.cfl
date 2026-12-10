@@ -1,0 +1,6 @@
+// expect: can't use + on task int
+// expect: to get what a task gives back, use await
+async fn f() -> int {
+    return 1
+}
+print(f() + 1)

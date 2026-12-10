@@ -1,0 +1,30 @@
+// doubles: literals, arithmetic, conversions, printing, NaN
+x := 2.5
+y := x * 4
+print(x, y, x / 3, 0.1 + 0.2, 1.0 / 3.0)
+print(1e20, 1.5e-7, 123456789.125, -0.0, 1e300 * 1e10, -1e300 * 1e10)
+double z := 7
+z += 0.5
+z++
+print(z, z > 8, z == 8.5, 2.5 < 2, -x)
+int n := 5
+d := n / 2.0
+print(d, double(n) / 4, int(7.9), int(-7.9), int.long(1e15), byte(255.9))
+const PI := 3.14159265358979
+print(PI, PI * 2, "{PI}")
+fn area(double r) -> double {
+    return PI * r * r
+}
+print(area(2), area(0.5))
+print(100.0, 1000000.0, 123456789012345.0, 1234567890123456.0, 0.00001, 0.000001)
+nan := 0.0 / 0.0
+print(nan, nan == nan, nan != nan, nan < 1.0)
+print(double(unsigned int.long(18446744073709551615)), unsigned int.long(1.5e19))
+// wait with a double that's only known when running
+w := 0.25 * 2
+start := clock()
+wait(w)
+print(clock() - start >= 500000)
+ds := [1.5, -2.25, 1e100]
+ds.add(0.1 + 0.2)
+print(ds, ds[1] * 2)

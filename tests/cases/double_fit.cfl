@@ -1,0 +1,4 @@
+// exit: 1
+// expect: this value doesn't fit in int (-2147483648 to 2147483647)
+x := 1e20
+print(int(x))

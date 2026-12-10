@@ -1,0 +1,6 @@
+// expect: `ask` can't run on a thread: it reads input
+fn ask() -> string {
+    return input("name? ")
+}
+t := thread ask()
+print(await t)

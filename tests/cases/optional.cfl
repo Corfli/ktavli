@@ -1,0 +1,53 @@
+// optional values: int?, string?, Point?, int[]?, int?[]: none, .value,
+// .or(), comparing, printing, in structs, functions and tasks
+int? age := none
+print(age, age == none, age != none)
+age = 30
+print(age, age == none, age == 30, age == 31, age.value + 1, age.or(0))
+age = none
+print(age.or(-1))
+string? name := "Noa"
+print(name, name.value.len, name == "Noa")
+name = none
+print(name, name.or("nobody"))
+fn find_age(string who) -> int? {
+    if who == "dan" {
+        return 41
+    }
+    return none
+}
+print(find_age("dan"), find_age("x"), find_age("dan").or(0), find_age("x").or(0))
+fn greet(string? who) -> string {
+    return "hi {who.or("you")}"
+}
+print(greet("Avi"), greet(none))
+struct Person { string name; int? age; string? email }
+p := Person(name = "Noa", age = 30)
+q := Person(name = "Dan", email = "d@x.com")
+print(p, q)
+print(p.age.or(0), q.age == none, q.email.value)
+struct Point { int x; int y }
+Point? where := none
+print(where)
+where = Point(x = 1, y = 2)
+print(where, where.value.x)
+int[]? scores := none
+print(scores, scores.or([0]))
+scores = [5, 6]
+print(scores, scores.value.len)
+int?[] maybe := [1, none, 3]
+print(maybe, maybe[1] == none, maybe[2].or(0))
+double? d := 2.5
+bool? flag := none
+char? c := 'x'
+print(d, flag, c, d.value * 2.0, flag.or(true))
+async fn later(int? v) -> int? {
+    wait(1)
+    if v == none {
+        return none
+    }
+    return v.value * 2
+}
+t1 := later(21)
+t2 := later(none)
+print(await t1, await t2)

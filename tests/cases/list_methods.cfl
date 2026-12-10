@@ -1,0 +1,40 @@
+// insert, remove, join, contains, and .len as an int
+xs := [10, 20, 30]
+xs.insert(0, 5)
+xs.insert(2, 15)
+xs.insert(xs.len, 35)
+print(xs)
+print(xs.remove(0), xs.remove(xs.len - 1), xs)
+print(xs.contains(20), xs.contains(99), [1].contains(1))
+
+names := ["b", "c"]
+names.insert(0, "a")
+names.insert(3, "d" + "!")
+gone := names.remove(1)
+print(names, gone, names.contains("d!"), names.contains("b"))
+print(names.join(", "), names.join(""), ["x"].join("-"))
+string[] none
+print("[{none.join(",")}]", none.contains("x"))
+
+// .len is an int, so it mixes with int without converting
+int total := 0
+for w in "one three five".words() {
+    total += w.len
+}
+print(total)
+int n := xs.len
+print(n, "héllo".find("l"))
+words := "a b c".split(" ")
+print(words.join("+"))
+print("2024-10-26".split("-").join("/"))
+
+// many inserts at the front
+int[] back
+for i in 0..1000 {
+    back.insert(0, i)
+}
+print(back.len, back[0], back[999])
+while back.len > 2 {
+    back.remove(1)
+}
+print(back)

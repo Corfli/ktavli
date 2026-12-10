@@ -1,0 +1,3 @@
+// expect: decimals (.2) work on numbers, not string
+s := "x"
+print("{s:.2}")

@@ -1,0 +1,4 @@
+// expect: a default value has to be made of constants
+struct Point { int x; int y }
+struct Line { Point a := Point(start, 1) }
+start := 5

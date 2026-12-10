@@ -1,0 +1,3 @@
+// expect: color() takes the color's name as it's written
+c := "red"
+color(c)

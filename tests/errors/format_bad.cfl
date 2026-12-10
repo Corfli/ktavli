@@ -1,0 +1,2 @@
+// expect: this isn't a format
+print("{1:abc}")

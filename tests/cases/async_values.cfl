@@ -1,0 +1,54 @@
+// tasks take and give back structs and lists (copies: the caller can go on
+// changing its own), and methods can be async
+struct P { int x; int y }
+fn P.sum(self) -> int {
+    return self.x + self.y
+}
+async fn make(int n) -> P {
+    wait(5)
+    return P(x = n, y = n * 2)
+}
+async fn total(P p, int[] xs) -> int {
+    wait(5)
+    s := p.sum()
+    for x in xs {
+        s += x
+    }
+    return s
+}
+async fn names(int n) -> string[] {
+    wait(1)
+    string[] out := []
+    for k in 0..n {
+        out.add("n{k}")
+    }
+    return out
+}
+a := make(3)
+p := await a
+b := total(p, [1, 2, 3])
+c := names(3)
+print(p, await b, await c)
+// an async method, and a list of structs given to a task
+async fn P.later(self, int extra) -> int {
+    wait(2)
+    return self.x + self.y + extra
+}
+q := P(x = 1, y = 2)
+m := q.later(10)
+q.x = 100
+print(await m, q.x)
+async fn count(P[] ps) -> int {
+    wait(2)
+    n := 0
+    for p in ps {
+        n += p.x
+    }
+    return n
+}
+ps := [P(x = 1, y = 0), P(x = 2, y = 0)]
+c2 := count(ps)
+ps.add(P(x = 50, y = 0))
+print(await c2, ps.len)
+// a task nobody awaits gives back a list: freed when it ends
+names(5)

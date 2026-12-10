@@ -1,0 +1,9 @@
+[0, 2, 4, 6, 8]
+Stats(count = 4, sum = 26, label = "four", top = [5, 6, 7])
+["one", "two", "three"]
+Big
+s1 2
+s2 12
+s3 30
+[Small, Big]
+50 x299 ["a", "b", "c"]

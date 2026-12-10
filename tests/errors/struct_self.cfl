@@ -1,0 +1,5 @@
+// expect: `Node` holds itself (through `next`)
+struct Node {
+    int value
+    Node next
+}

@@ -1,0 +1,120 @@
+// A small snake (the first version of examples/snake.cfl), seeded, with
+// keys from snake.in.
+seed(5)
+// Snake in the terminal: arrow keys (or w a s d) to turn, q to stop.
+//     corfli run examples/snake.cfl
+
+enum Dir { up, down, left, right }
+
+struct Point {
+    int x
+    int y
+}
+
+struct Game {
+    int width := 10
+    int height := 5
+    Point[] body
+    Dir dir := Dir.right
+    Point food
+    int score
+    bool over
+}
+
+fn Point.next(self, Dir d) -> Point {
+    switch d {
+        case Dir.up:
+            return Point(self.x, self.y - 1)
+        case Dir.down:
+            return Point(self.x, self.y + 1)
+        case Dir.left:
+            return Point(self.x - 1, self.y)
+        default:
+            return Point(self.x + 1, self.y)
+    }
+}
+
+fn Game.inside(self, Point p) -> bool {
+    return p.x >= 0 and p.y >= 0 and p.x < self.width and p.y < self.height
+}
+
+fn Game.place_food(mut self) {
+    while true {
+        p := Point(random(0, self.width - 1), random(0, self.height - 1))
+        if not self.body.contains(p) {
+            self.food = p
+            return
+        }
+    }
+}
+
+// a key turns the snake, but never straight back into itself
+fn Game.turn(mut self, string k) {
+    switch k {
+        case "up", "w":
+            if self.dir != Dir.down { self.dir = Dir.up }
+        case "down", "s":
+            if self.dir != Dir.up { self.dir = Dir.down }
+        case "left", "a":
+            if self.dir != Dir.right { self.dir = Dir.left }
+        case "right", "d":
+            if self.dir != Dir.left { self.dir = Dir.right }
+    }
+}
+
+fn Game.step(mut self) {
+    next := self.body[0].next(self.dir)
+    if not self.inside(next) or self.body.contains(next) {
+        self.over = true
+        return
+    }
+    self.body.insert(0, next)
+    if next == self.food {
+        self.score += 10
+        self.place_food()
+    } else {
+        self.body.pop()
+    }
+}
+
+fn Game.draw(self) {
+    clear()
+    edge := "+{"-".repeat(self.width)}+"
+    color("cyan")
+    print(edge)
+    for y in 0..self.height {
+        string row := ""
+        for x in 0..self.width {
+            p := Point(x, y)
+            if p == self.body[0] {
+                row += "@"
+            } else if p == self.food {
+                row += "*"
+            } else if self.body.contains(p) {
+                row += "o"
+            } else {
+                row += " "
+            }
+        }
+        print("|{row}|")
+    }
+    print(edge)
+    color("reset")
+    print("score {self.score:4}   length {self.body.len:3}   going {self.dir}")
+}
+
+g := Game()
+mid := g.height / 2
+g.body = [Point(5, mid), Point(4, mid), Point(3, mid)]
+g.place_food()
+hide_cursor()
+while not g.over {
+    g.draw()
+    k := key(120)
+    if k == "q" or k == "esc" {
+        break
+    }
+    g.turn(k)
+    g.step()
+}
+print("game over: {g.score} points")

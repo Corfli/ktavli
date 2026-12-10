@@ -1,0 +1,29 @@
+// big lists of strings (merge sort) and doubles (radix sort on keys)
+string[] words := []
+double[] ds := []
+for k in 0..5000 {
+    words.add("w{(k * 7919) % 5003}")
+    ds.add(((k * 7919) % 5003 - 2500) / 8.0)
+}
+ds.add(-0.0)
+ds.add(0.0)
+ds.add(-1000000000.5)
+ds.add(1e300)
+words.sort()
+ds.sort()
+ok := true
+for k in 1..words.len {
+    if words[k - 1] > words[k] {
+        ok = false
+    }
+}
+for k in 1..ds.len {
+    if ds[k - 1] > ds[k] {
+        ok = false
+    }
+}
+print(ok, words[0], words[words.len - 1], ds[0], ds[1], ds[ds.len - 1])
+// a few: heapsort still
+few := [2.5, -3.0, 0.5]
+few.sort()
+print(few)

@@ -1,0 +1,5 @@
+// expect: `g` isn't an async fn, so there's nothing to await
+fn g() -> int {
+    return 1
+}
+x := await g()

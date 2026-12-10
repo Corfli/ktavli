@@ -1,0 +1,5 @@
+// expect: a list of threads can't give back int[] (there are no lists of lists)
+fn make() -> int[] {
+    return [1, 2]
+}
+ts := [thread make(), thread make()]

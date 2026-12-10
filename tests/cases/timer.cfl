@@ -1,0 +1,25 @@
+// timer: start, stop, and how long it took
+t := timer
+t.start()
+sum := 0
+for i in 0 to 1000 {
+    sum += i
+}
+t.stop()
+print(sum)
+print(t.ns > 0, t.ms == double(t.ns) / 1000000.0, t.us == double(t.ns) / 1000.0)
+print(t.output.ends_with("s"))
+other := timer
+print(other.ns, other.output == "")
+other.stop()
+print(other.output)
+timer.start()
+wait(2)
+timer.stop()
+print(timer.ms >= 2.0, timer.ms < 1000.0, timer.output.ends_with(" ms"))
+fn lap() -> int.long {
+    timer.start()
+    timer.stop()
+    return timer.ns
+}
+print(lap() < 1000000000)

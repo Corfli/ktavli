@@ -1,0 +1,2 @@
+// expect: `y` doesn't exist yet
+y = 5

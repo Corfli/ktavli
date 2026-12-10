@@ -1,0 +1,41 @@
+// a string's letters, for c in s, is_int
+print("abc".chars(), "שלום".chars(), "😀x".chars(), "".chars())
+vowels := 0
+for c in "programming language" {
+    if "aeiou".contains("{c}") {
+        vowels += 1
+    }
+}
+print(vowels)
+word := "level"
+letters := word.chars()
+same := true
+for i, c in letters {
+    if c != letters[letters.len - 1 - i] {
+        same = false
+    }
+}
+print("{word} reads the same backwards: {same}")
+s := "ab"
+for c in s {
+    s += "!"            // the loop goes through a copy
+    print(c)
+}
+print(s)
+int upper := 0
+for c in "Hello World" {
+    if c >= 'A' and c <= 'Z' {
+        upper++
+    }
+}
+print(upper, "שלום".chars().len == "שלום".len)
+for t in ["42", " -7 ", "4.5", "", "abc", "99999999999", "+3"] {
+    print("[{t}] {t.is_int()}")
+}
+total := 0
+for w in "10 x 20 3.5 -4".words() {
+    if w.is_int() {
+        total += int(w)
+    }
+}
+print(total)

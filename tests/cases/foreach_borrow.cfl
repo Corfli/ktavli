@@ -1,0 +1,117 @@
+// `for x in xs` borrows the item when nothing in the loop can change it or
+// the list; these all change one, so they must still work on a copy
+struct P {
+    string name
+    int n
+}
+fn P.rename(mut self, string what) {
+    self.name = what
+}
+fn P.label(self) -> string {
+    return "{self.name}#{self.n}"
+}
+
+names := ["ab" + "c", "de" + "f", "gh" + "i"]
+for s in names {
+    names[0] = "changed " + "now"
+    junk := "x".repeat(9)
+    print(s, junk.len)
+}
+
+ps := [P("p" + "1", 1), P("p" + "2", 2)]
+for p in ps {
+    p.n = 99
+    p.name += "!"
+    print(p.name, p.n)
+}
+print(ps)
+
+G := ["one " + "1", "two " + "2"]
+fn mess() {
+    G[0] = "zzz " + "zzz"
+    G[1] = "yyy " + "yyy"
+}
+for s in G {
+    mess()
+    junk := "q".repeat(7)
+    print(s, junk)
+}
+
+fn walk(mut string[] xs) {
+    for s in xs {
+        xs[1] = "replaced " + "item"
+        junk := "w".repeat(8)
+        print(s)
+    }
+}
+lst := ["first " + "one", "second " + "one"]
+walk(lst)
+
+for p in ps {
+    p.rename("new")
+    print(p.name)
+}
+print(ps[0].name)
+
+// nested: the inner loop changes the list
+xs := ["a" + "1", "b" + "2"]
+for a in xs {
+    for b in xs {
+        xs[0] = "c" + "3"
+        filler := "z".repeat(5)
+    }
+    print(a)
+}
+
+// these may borrow: the item is only read, kept as a copy, or returned
+fn first_long(string[] items) -> string {
+    for s in items {
+        if s.len > 3 {
+            return s
+        }
+    }
+    return ""
+}
+kept := ["k" + "eep"]
+string[] copies
+for s in kept {
+    copies.add(s)
+}
+kept[0] = "gone"
+print(copies, first_long(["ab", "abcd", "abcdef"]))
+for p in ps {
+    print(p.label())
+}
+
+// a list in a field: borrowed only while nothing changes what holds it
+struct Bag { string[] items }
+fn Bag.grow(mut self) {
+    for s in self.items {
+        self.items.add(s + "+")
+    }
+}
+b := Bag(["x" + "1", "y" + "2", "z" + "3"])
+for s in b.items {
+    b.items.add("new" + "!")
+    junk := "j".repeat(6)
+    print(s)
+}
+print(b.items.len)
+b2 := Bag(["m" + "1"])
+b2.grow()
+print(b2.items)
+struct Node { int value; Node[] kids }
+t := Node(1, [Node(2, []), Node(3, [Node(4, [])])])
+for k in t.kids {
+    t.kids[0] = Node(9, [])
+    junk := "k".repeat(3)
+    print(k.value, k.kids.len)
+}
+fn total(Node n) -> int {
+    s := n.value
+    for k in n.kids {
+        s += total(k)
+    }
+    return s
+}
+print(total(t))

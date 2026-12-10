@@ -1,0 +1,48 @@
+// flags: -d
+// threads get copies of lists and structs: changing the original after
+// starting doesn't reach the thread; a slice is handed over, not copied
+struct Shelf {
+    string name
+    int[] counts
+}
+
+fn sum(int[] xs) -> int.long {
+    acc := int.long(0)
+    for v in xs {
+        acc += v
+    }
+    return acc
+}
+
+fn describe(Shelf s, string[] tags, int extra) -> string {
+    return "{s.name} {s.counts} {tags.join("+")} {extra}"
+}
+
+fn many(int a, string b, int[] c, int d, Shelf e, string f, double g, string[] h) -> string {
+    return "{a} {b} {c} {d} {e.name} {f} {g} {h}"
+}
+
+int[] data := []
+for i in 0..100_000 {
+    data.add(i % 10)
+}
+whole := thread sum(data)
+part := thread sum(data.slice(0, 10))
+data[0] = 500
+print(await whole, await part, sum(data))
+
+shelf := Shelf(name = "top", counts = [1, 2])
+d := thread describe(shelf, ["red", "big"], 7)
+shelf.name = "changed"
+shelf.counts.add(3)
+print(await d)
+print(shelf)
+
+m := thread many(1, "two", [3, 3], 4, shelf, "six", 7.5, ["eight"])
+print(await m)
+
+thread string[] reports := []
+for k in 0..3 {
+    reports.add(thread describe(Shelf(name = "s{k}", counts = [k]), ["t{k}"], k))
+}
+print(await reports)

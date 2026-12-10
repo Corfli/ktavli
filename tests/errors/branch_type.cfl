@@ -1,0 +1,4 @@
+// expect: is int outside, but this makes it string
+x := 5
+c := true
+if c { x := "seven" }

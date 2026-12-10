@@ -1,0 +1,49 @@
+struct Player {
+    string name
+    int score
+    double time
+    bool pro
+}
+
+ps := [Player("noa", 30, 2.5, true), Player("dan", 10, 1.25, false), Player("tal", 30, 0.5, false), Player("gil", -5, 0.0 / 0.0, true), Player("avi", 10, 3.0, true)]
+ps.sort_by(name)
+for p in ps {
+    print(p.name)
+}
+// equal scores keep the order they had (by name now)
+ps.sort_by(score)
+for p in ps {
+    print(p.score, p.name)
+}
+ps.sort_by(time)
+print(ps[0].name, ps[1].name, ps[2].name, ps[3].name)
+ps.sort_by(pro)
+print(ps[0].pro, ps[4].pro)
+
+struct Team { Player[] members }
+t := Team([Player("b", 2, 0.0, false), Player("a", 1, 0.0, false)])
+t.members.sort_by(score)
+print(t.members[0].name)
+Player[] none
+none.sort_by(score)
+one := [Player("x", 1, 0.0, false)]
+one.sort_by(name)
+print(none.len, one[0].name)
+
+// many, with ties: sorted, and ties in the order they came
+struct Item { int key; int at }
+seed(9)
+Item[] items
+for i in 0..10000 {
+    items.add(Item(random(0, 99), i))
+}
+items.sort_by(key)
+ok := true
+for i in 1..items.len {
+    a := items[i - 1]
+    b := items[i]
+    if a.key > b.key or (a.key == b.key and a.at > b.at) {
+        ok = false
+    }
+}
+print(ok, items.len)

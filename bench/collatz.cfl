@@ -1,0 +1,23 @@
+fn steps(int.long n) -> int {
+    int.long x := n
+    int count := 0
+    while x != 1 {
+        if x % 2 == 0 {
+            x = x / 2
+        } else {
+            x = 3 * x + 1
+        }
+        count++
+    }
+    return count
+}
+int best := 0
+int.long best_n := 0
+for i in 1..2000000 {
+    s := steps(i)
+    if s > best {
+        best = s
+        best_n = i
+    }
+}
+print(best_n, best)

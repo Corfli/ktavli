@@ -1,0 +1,35 @@
+fn parts() -> string[] {
+    return ["north", "south"]
+}
+fn shout(string s) -> string {
+    return s.upper() + "!"
+}
+
+row := "noa,17,haifa"
+name := row.split(",")[0]
+age := int(row.split(",")[1])
+print(name, age + 1, row.split(",")[2])
+print("{row.split(",")[2]} / {row.words()[0].len}")
+print(row.split(",")[0] == "noa", row.split(",")[2].upper())
+print(shout(row.split(",")[0]), parts()[1], ["a", "b", "c"][2])
+city := "x"
+city = row.split(",")[2]
+city += "!"
+print(city, "red green blue".words()[1].chars()[0])
+
+// each pass takes a piece out and throws the rest away
+int total := 0
+for i in 0..20000 {
+    piece := "{i},{i * 2},{i * 3}".split(",")[i % 3]
+    total += int(piece)
+}
+print(total)
+
+ds := [1.5, 2.0, 7.0]
+ds[0] += 1.25
+ds[1] *= 3
+ds[2] %= 4.0
+ds[1] /= 4
+ds[0]++
+ds[2]--
+print(ds)

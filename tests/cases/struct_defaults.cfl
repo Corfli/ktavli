@@ -1,0 +1,18 @@
+struct Point { int x; int y }
+struct Line {
+    Point a := Point(1, 2)
+    Point b := Point(y = 5)
+    int[] marks := [3, 4]
+    string[] tags := ["x"]
+}
+struct Shape {
+    Line edge := Line(Point(0, 0))
+    Line[] more := [Line(), Line(b = Point(9, 9))]
+}
+l := Line()
+print(l)
+l.marks.add(5)
+m := Line()
+// each struct gets its own copy of a default
+print(m.marks, l.marks)
+print(Shape())

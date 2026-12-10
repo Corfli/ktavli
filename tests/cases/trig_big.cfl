@@ -1,0 +1,5 @@
+// sin, cos and tan of big angles: all 15 digits (the angle is brought
+// within pi/4 first)
+for x in [3.0, 100.0, 12345.678, 1e10, 1e15, -1e15] {
+    print(sin(x), cos(x), tan(x))
+}

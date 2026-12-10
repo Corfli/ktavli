@@ -1,0 +1,8 @@
+// exit: 1
+// expect: error: assertion failed: x is 3, want 4
+// expect: assert.cfl:7:1
+x := 3
+assert(x == 3)
+assert(x > 0 and x < 10, "x in range")
+assert(x == 4, "x is {x}, want {x + 1}")
+print("not reached")

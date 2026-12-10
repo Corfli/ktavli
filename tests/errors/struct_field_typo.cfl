@@ -1,0 +1,8 @@
+// expect: Player has no field `nmae`
+// expect: did you mean `name`?
+struct Player {
+    string name
+    int hp
+}
+p := Player("noa")
+print(p.nmae)

@@ -1,0 +1,5 @@
+// expect: this default needs itself to be made, so it never ends
+struct Node {
+    int value
+    Node[] kids := [Node()]
+}

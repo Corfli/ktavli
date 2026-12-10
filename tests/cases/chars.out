@@ -1,0 +1,15 @@
+['a', 'b', 'c'] ['ש', 'ל', 'ו', 'ם'] ['😀', 'x'] []
+7
+level reads the same backwards: true
+a
+b
+ab!!
+2 true
+[42] true
+[ -7 ] true
+[4.5] false
+[] false
+[abc] false
+[99999999999] false
+[+3] true
+26

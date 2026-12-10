@@ -1,0 +1,56 @@
+// wait(ms) with whole and fractional milliseconds, clock(), tasks running
+// at the same time; the time limits are loose so a busy machine still passes
+async fn nap(int ms) -> int {
+    wait(ms)
+    return ms
+}
+
+start := clock()
+wait(30)
+took := clock() - start
+print("wait(30) waited 30 ms: {took >= 30000000 and took < 150000000}")
+
+start := clock()
+for i in 0..100 {
+    wait(0.1)
+}
+took := clock() - start
+print("100 x wait(0.1) took 10 ms or more: {took >= 10000000 and took < 200000000}")
+
+wait(1.5)
+wait(1_000 / 400.0)
+wait(-5)
+wait(0)
+
+// three naps at once take as long as the longest
+start := clock()
+a := nap(100)
+b := nap(60)
+c := nap(80)
+total := await a + await b + await c
+took := clock() - start
+print("total {total}, at the same time: {took >= 100000000 and took < 200000000}")
+
+// tasks wake in the order of their deadlines
+async fn say(string word, int ms) {
+    wait(ms)
+    print(word)
+}
+say("third", 45)
+say("first", 15)
+say("second", 30)
+wait(60)
+
+// wait(0) lets the other tasks that can run go first
+async fn steps(string name) {
+    for i in 1 to 2 {
+        print("{name} {i}")
+        wait(0)
+    }
+}
+steps("x")
+steps("y")
+print("main")
+wait(0)
+print("main again")
+wait(10)

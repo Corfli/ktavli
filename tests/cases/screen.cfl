@@ -1,0 +1,13 @@
+clear()
+cursor(2, 1)
+print("hi")
+color("red")
+print("red")
+color("white", "blue")
+print("on blue")
+color("reset")
+hide_cursor()
+show_cursor()
+x := 4
+cursor(x, x + 1)
+print("end")

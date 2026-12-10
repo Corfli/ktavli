@@ -1,0 +1,57 @@
+[?25l[2J[H[36m+----------+
+|          |
+|          |
+|   oo@    |
+|   *      |
+|          |
++----------+
+[0mscore    0   length   3   going right
+[2J[H[36m+----------+
+|          |
+|          |
+|    oo    |
+|   * @    |
+|          |
++----------+
+[0mscore    0   length   3   going down
+[2J[H[36m+----------+
+|          |
+|          |
+|     o    |
+|   *@o    |
+|          |
++----------+
+[0mscore    0   length   3   going left
+[2J[H[36m+----------+
+|  *       |
+|          |
+|     o    |
+|   @oo    |
+|          |
++----------+
+[0mscore   10   length   4   going left
+[2J[H[36m+----------+
+|  *       |
+|          |
+|          |
+|  @ooo    |
+|          |
++----------+
+[0mscore   10   length   4   going left
+[2J[H[36m+----------+
+|  *       |
+|          |
+|          |
+| @ooo     |
+|          |
++----------+
+[0mscore   10   length   4   going left
+[2J[H[36m+----------+
+|  *       |
+|          |
+|          |
+|@ooo      |
+|          |
++----------+
+[0mscore   10   length   4   going left
+game over: 10 points

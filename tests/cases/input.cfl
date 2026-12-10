@@ -1,0 +1,13 @@
+string name
+int age
+input("name: ", name)
+input("age of {name}: ", age)
+char c
+input("letter: ", c)
+bool yes
+input("ok? ", yes)
+unsigned int.short small
+input("small: ", small)
+print("{name} {age} {c} {yes} {small}")
+got := input("more: ", name)
+print(got, name)

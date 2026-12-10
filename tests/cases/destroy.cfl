@@ -1,0 +1,15 @@
+base := "hunter"
+pw := "{base}2"
+print(pw)
+pw.destroy()
+pw := "new one"
+print(pw)
+n := 42
+n.destroy()
+n := 7
+print(n)
+if true {
+    tmp := "{base}!"
+    tmp.destroy()
+}
+print("done")

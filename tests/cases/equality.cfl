@@ -1,0 +1,33 @@
+struct Point { int x; int y }
+struct Shape {
+    string name
+    Point[] pts
+    double size
+}
+
+a := [1, 2, 3]
+b := [1, 2, 3]
+print(a == b, a != b, a == [1, 2], a == [1, 2, 4], [1, 2] != a)
+int[] none
+print(none == [], none == a)
+names := ["noa", "dan"]
+print(names == ["noa", "dan"], names == ["noa", "Dan"])
+bs := [byte(1), byte(255)]
+print(bs == [1, 255])
+z := 0.0
+nan := z / z
+print([1.5, 0.0] == [1.5, -0.0], [nan] == [nan])
+
+p := Point(1, 2)
+q := Point(1, 2)
+print(p == q, p != q, p == Point(2, 1))
+s1 := Shape("tri", [Point(0, 0), Point(1, 1)], 2.5)
+s2 := s1
+print(s1 == s2)
+s2.pts[1].y = 5
+print(s1 == s2, s1.pts == s2.pts)
+
+ps := [Point(1, 2), Point(3, 4)]
+print(ps.contains(Point(3, 4)), ps.contains(Point(4, 3)))
+assert(ps == [Point(1, 2), Point(3, 4)], "lists of structs compare item by item")
+print("ok")

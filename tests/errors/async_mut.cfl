@@ -1,0 +1,4 @@
+// expect: an async fn can't have mut parameters
+async fn f(mut int x) {
+    x += 1
+}

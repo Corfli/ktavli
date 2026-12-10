@@ -1,0 +1,14 @@
+// term.run(cmd) runs a command; t := term keeps what its commands print
+t := term
+code := t.run("echo hello")
+print(code, t.output.trim())
+other := term
+print(other.output == "")
+other.run("echo second")
+print(t.output.trim(), "|", other.output.trim())
+print(t.run("exit 3"))
+t.run("echo oops 1>&2")
+print(t.output.contains("oops"))
+t.clear()
+print(t.output.len)
+print(term.run("exit 5"))

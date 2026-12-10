@@ -1,0 +1,59 @@
+// dividing a number that can't be negative (a counter going up, a mask, a
+// byte) by a constant: one multiply and a shift (opt.rs divide_nonneg);
+// every divisor shape, counters right up to their limits
+fn counters(int n) -> string {
+    int.long a := 0
+    int.long b := 0
+    int.long c := 0
+    int.long d := 0
+    for i in 0..n {
+        a += i % 7 + i / 7
+        b += i % 1000 * 3 + i / 641
+        c += i % 8 + i / 16
+        d += i % 2147483647 + i / 3
+    }
+    return "{n}: {a} {b} {c} {d}"
+}
+
+for n in [0, 1, 6, 7, 8, 999, 1000, 1001, 100000] {
+    print(counters(n))
+}
+
+// near int's top: counters starting high, limits at the very end
+int.long t := 0
+for i in 2147483000..2147483647 {
+    t += i % 10 + i / 1000003 + i % 2147483646
+}
+print(t)
+int.long u := 0
+for i in 2147483640 to 2147483647 {
+    u += i % 9 + i / 7
+}
+print(u)
+
+// masks and bytes
+int x := -123456789
+int.long m := 0
+for k in 0..1000 {
+    x = x * 1103515245 + 12345
+    m += (x & 65535) % 13 + (x & 2147483647) % 1000003 + (x & 255) / 10
+}
+print(m)
+byte[] bs := []
+for k in 0..300 {
+    bs.add(byte(k * 7 % 256))
+}
+int.long s := 0
+for v in bs {
+    s += v % 5 + v / 3
+}
+print(s)
+
+// a counter going down is left alone (it may pass 0)
+int.long w := 0
+int j := 10
+while j > -10 {
+    w += j % 3 * 100 + j / 4
+    j -= 1
+}
+print(w)

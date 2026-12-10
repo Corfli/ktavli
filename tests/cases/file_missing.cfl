@@ -1,0 +1,6 @@
+// exit: 1
+// expect: can't read the file: there's no such file
+// expect: file_missing.cfl:5:9
+print("before")
+text := read_file("no_such_file_here.txt")
+print(text)

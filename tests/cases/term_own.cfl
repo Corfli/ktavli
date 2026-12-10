@@ -1,0 +1,10 @@
+// a program's own `term` comes first
+struct term {
+    int rows
+}
+t := term(24)
+print(t.rows)
+fn shout(string term) -> string {
+    return term.upper()
+}
+print(shout("vt100"))

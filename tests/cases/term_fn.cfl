@@ -1,0 +1,5 @@
+// a function named term is called, not the built-in term
+fn term() -> string {
+    return "a function named term"
+}
+print(term())

@@ -1,0 +1,20 @@
+// args: 5 10
+// numbers from text
+print(int("42") + 1, int(" -17 "), int("+8"))
+print(int.long("9000000000"), byte("255"), unsigned int("4294967295"))
+print(int.short("-32768"), unsigned int.long("18446744073709551615"))
+line := "3 14 15 92"
+int total := 0
+for w in line.words() {
+    total += int(w)
+}
+print(total)
+parts := "2024-10-26".split("-")
+print(int(parts[0]) * 10000 + int(parts[1]) * 100 + int(parts[2]))
+print(int("{6}{7}") * 2)
+// from the program's arguments
+int sum := 0
+for a in args {
+    sum += int(a)
+}
+print(sum)

@@ -1,0 +1,58 @@
+// ints compared in their low 32 bits (opt.rs compares_32): values that
+// wrap past int's ends, compared with negatives, constants, int.longs and
+// each other, in branches, bools and loop conditions
+fn wraps(int start, int step, int times) -> string {
+    int x := start
+    int neg := 0
+    int big := 0
+    for k in 0..times {
+        x += step
+        if x < 0 {
+            neg++
+        }
+        if x > 2000000000 {
+            big++
+        }
+    }
+    return "{x} {neg} {big}"
+}
+
+print(wraps(2147483600, 7, 20))
+print(wraps(-2147483600, -9, 20))
+print(wraps(0, 1000000007, 13))
+
+// products that wrap, as in `d * d <= n`
+int count := 0
+for d in 40000..50000 {
+    int sq := d * d
+    if sq <= 2147395600 {
+        count++
+    }
+    if sq < 0 {
+        count += 1000
+    }
+}
+print(count)
+
+// a bool kept from an int compare, and an int compared with an int.long
+int a := 2147483647
+a += 1
+bool low := a < -5
+int.long l := 3000000000
+print(low, a, a < l, a == -2147483648, a != 0)
+
+// int.short and byte values against each other
+int.short s := 32767
+s += 2
+byte bt := 250
+bt += 10
+print(s, bt, s < 0, bt < 10, s < bt)
+
+// a while loop whose counter wraps, ended by an int compare
+int w := 2147483640
+int rounds := 0
+while w > 0 {
+    w += 3
+    rounds++
+}
+print(w, rounds)

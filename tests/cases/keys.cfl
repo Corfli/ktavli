@@ -1,0 +1,7 @@
+// stdin is a file here, so the keys come as fast as they're read
+for i in 0..12 {
+    k := key()
+    print("[{k}]")
+}
+// the input has ended: no more keys
+print("[{key()}]", "[{key(50)}]")

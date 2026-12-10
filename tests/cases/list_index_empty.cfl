@@ -1,0 +1,5 @@
+// exit: 1
+// expect: error: index 0 is outside the list (it's empty)
+// expect: list_index_empty.cfl:5:7
+int[] xs
+print(xs[0])

@@ -1,0 +1,8 @@
+// flags: -d
+// exit: 1
+// expect: the result doesn't fit in int
+// expect: overflow_debug.cfl:7:1
+x := 2147483647
+print("before")
+x += 1
+print("unreachable")

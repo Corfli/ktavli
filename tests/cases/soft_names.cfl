@@ -1,0 +1,10 @@
+// newer builtin names stay free for the program's own use
+fn round(int x) -> int {
+    return x * 10
+}
+max := 3
+clock := "tick"
+for min in 0..2 {
+    print(min, max, clock)
+}
+print(round(4), floor(2.5), abs(-1))

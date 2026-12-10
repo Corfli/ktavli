@@ -1,0 +1,18 @@
+[Point(x = 1, y = 2), Point(x = 3, y = 4), Point(x = 5, y = 6)] 3
+3 Point(x = 5, y = 6)
+[Point(x = -1, y = -1), Point(x = 3, y = 9), Point(x = 6, y = 6)]
+0 -2
+1 12
+2 12
+99 106
+99 7
+[Item(name = "rope!", count = 1)] Item(name = "map", count = 20)
+[Item(name = "key", count = 3)] rope!
+0
+[]
+Shape(name = "tri", corners = [Point(x = 0, y = 0), Point(x = 4, y = 0), Point(x = 0, y = 3)])
+3 3
+Node(value = 1, kids = [Node(value = 2, kids = []), Node(value = 3, kids = [Node(value = 4, kids = [])])])
+10
+9 Point(x = 7, y = 8)
+500000

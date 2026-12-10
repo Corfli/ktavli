@@ -1,0 +1,7 @@
+// expect: `t` was already awaited on line 6
+async fn f() -> int {
+    return 1
+}
+t := f()
+x := await t
+y := await t

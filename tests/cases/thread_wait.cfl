@@ -1,0 +1,33 @@
+// threads that wait: they sleep side by side, so 4 waits of 50 ms take
+// about 50 ms, not 200
+fn nap(int id, int ms) -> int {
+    start := clock()
+    wait(ms)
+    wait(0.5)
+    took := (clock() - start) / 1_000_000
+    return id * 1000 + int(took)
+}
+
+async fn tick(int n) -> int {
+    wait(20)
+    return n
+}
+
+t0 := clock()
+thread int[] naps := []
+for i in 0..4 {
+    naps.add(thread nap(i, 50))
+}
+results := await naps
+elapsed := (clock() - t0) / 1_000_000
+ok := true
+for r in results {
+    if r % 1000 < 50 or r % 1000 > 150 {
+        ok = false
+    }
+}
+print(ok, elapsed >= 50, elapsed < 190)
+// a task waiting on the program's own thread while a thread sleeps
+job := tick(7)
+sleeper := thread nap(9, 30)
+print(await job, (await sleeper) / 1000)

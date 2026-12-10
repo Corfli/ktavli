@@ -1,0 +1,10 @@
+include ..\utils.cfl
+
+fn new_hp() { return 100 }
+
+glob fn hurt(int hp, int dmg) { return hp - limit(dmg) }
+
+priv fn limit(int dmg) {
+    if dmg > 50 { return 50 }
+    return dmg
+}

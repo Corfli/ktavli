@@ -1,0 +1,5 @@
+0:0:true:a,1:1.5:false:a,2:3:true:a,3:4.5:false:a,4:6:true:a,
+start [<0> 0!] [<1> 1!] [<2> 4!]
+P(x = 3, y = 4) [1, 2, 3] 3
+ab2-ab|7-ab2-ab||17-ab2-ab|7-ab2-ab|||
+1167000

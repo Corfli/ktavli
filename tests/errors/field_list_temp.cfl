@@ -1,0 +1,4 @@
+// expect: only something kept in a variable can be changed
+struct Team { string[] players }
+fn make() -> Team { return Team() }
+make().players.add("noa")

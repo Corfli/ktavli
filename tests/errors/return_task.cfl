@@ -1,0 +1,7 @@
+// expect: a function can't give back a task
+async fn f() -> int {
+    return 1
+}
+fn h() {
+    return f()
+}

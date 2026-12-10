@@ -1,0 +1,11 @@
+// expect: Dir has no value `uup`
+// expect: did you mean `up`?
+// expect: can't use + on Dir
+// expect: can't compare Dir with Light
+// expect: expected int, got Dir
+enum Dir { up, down }
+enum Light { red, green }
+a := Dir.uup
+b := Dir.up + 1
+c := Dir.up == Light.red
+int n := Dir.down

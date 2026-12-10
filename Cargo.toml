@@ -1,0 +1,18 @@
+[package]
+name = "hebrewlang"
+version = "0.1.0"
+edition = "2021"
+description = "Compiler for hebrewlang, a programming language written in Hebrew (a fork of Corfli)"
+
+[[bin]]
+name = "hebrewlang"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+panic = "abort"
+strip = true
+lto = true

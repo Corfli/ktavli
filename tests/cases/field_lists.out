@@ -1,0 +1,9 @@
+Team(name = "red", players = ["tal", "noa!", "dan"], scores = [13, 5])
+dan tal ["noa!"]
+[5, 13]
+0
+alpha 10 19 ["zed"]
+["noa!", "gil"]
+["az", "bc"]
+Node(value = 1, kids = [Node(value = 2, kids = [Node(value = 30, kids = [])])])
+200000 199999

@@ -1,0 +1,7 @@
+// expect: Point has no field `z`
+// expect: .sort_by() sorts lists of structs, not int[]
+struct Point { int x; int y }
+ps := [Point(2, 1)]
+ps.sort_by(z)
+xs := [3, 1]
+xs.sort_by(x)

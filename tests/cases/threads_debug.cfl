@@ -1,0 +1,89 @@
+// flags: -d
+// threads: results of every kind, stack arguments, strings, nesting,
+// done, handles that go away, the same random numbers after seed()
+fn sum(int.long lo, int.long hi) -> int.long {
+    s := int.long(0)
+    for i in lo..hi {
+        s += i % 1000
+    }
+    return s
+}
+
+fn many(int a, int b, string c, int d, double e, int f, string g, bool h, char k, int m) -> string {
+    return "{a} {b} {c} {d} {e} {f} {g} {h} {k} {m}"
+}
+
+fn half(double x) -> double {
+    return x / 2
+}
+
+fn even(int n) -> bool {
+    return n % 2 == 0
+}
+
+fn shout(string s) -> string {
+    return s.upper() + "!"
+}
+
+fn quiet(int n) {
+    print("quiet {n}")
+}
+
+fn pair(int k) -> int {
+    a := thread sum(0, k)
+    b := thread sum(k, 2 * k)
+    return int(await a + await b)
+}
+
+fn rolls(int n) -> string {
+    out := ""
+    for i in 0..n {
+        out += "{random(1, 6)}"
+    }
+    return out
+}
+
+ta := thread sum(0, 1000000)
+tb := thread sum(1000000, 2000000)
+print(await ta + await tb, sum(0, 2000000))
+
+tm := thread many(1, 2, "three", 4, 5.5, 6, "seven", true, 'k', 10)
+print(await tm)
+
+th := thread half(7.0)
+te := thread even(10)
+tword := "hey"
+ts := thread shout(tword)
+tword = "changed"
+print(await th, await te, await ts, tword)
+
+tq := thread quiet(3)
+await tq
+
+tp := thread pair(500)
+print(await tp)
+
+for tround in 0..200 {
+    tx := thread shout("r{tround}")
+    ty := thread sum(0, tround)
+    if tround == 199 {
+        print(await tx, await ty)
+    }
+}
+
+seed(7)
+tr1 := thread rolls(20)
+tr2 := thread rolls(20)
+tfirst := "{await tr1} {await tr2}"
+seed(7)
+tr3 := thread rolls(20)
+tr4 := thread rolls(20)
+print(tfirst == "{await tr3} {await tr4}")
+
+td := thread sum(0, 10)
+for ti in 0..1000000 {
+    if td.done {
+        break
+    }
+}
+print(await td)

@@ -1,0 +1,5 @@
+// expect: `t` is a read-only parameter
+struct Team { string[] players }
+fn join(Team t) {
+    t.players.add("noa")
+}

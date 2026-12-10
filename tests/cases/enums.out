@@ -1,0 +1,16 @@
+up true true
+right
+down
+left
+up
+right
+Snake(name = "noa", dir = right, light = red)
+down green true
+going down, light green
+up
+3 left 6
+[up, left, up, down] 4 left false true
+[up, up, down, left] true
+2 right
+Plan(who = "tal", steps = [left, right])
+[]

@@ -1,0 +1,15 @@
+// input("prompt") and input() give back the line; input(x) still reads into x
+fn greet(string who) {
+    print("hi {who}!")
+}
+greet(input("Name: "))
+const QUESTION := "Color: "
+color := input(QUESTION)
+print("you said {color}")
+n := 0
+input("A number: ", n)
+print(n * 2)
+input("Press Enter")
+rest := input()
+print("[{rest}]")
+print("[{input("at the end: ")}]")

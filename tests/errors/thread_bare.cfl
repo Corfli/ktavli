@@ -1,0 +1,5 @@
+// expect: this thread would be waited for right away
+fn work() -> int {
+    return 1
+}
+thread work()

@@ -1,0 +1,4 @@
+// exit: 1
+// expect: this text isn't a whole number that fits in byte (0 to 255)
+print(byte("255"))
+print(byte("256"))

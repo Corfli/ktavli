@@ -1,0 +1,13 @@
+// exit: 1
+// expect: error: stack overflow: the program went too deep (`ping`, `pong` call themselves; does it stop?)
+fn ping(int n) -> int {
+    if n == 0 {
+        return 0
+    }
+    return 1 + pong(n - 1)
+}
+fn pong(int n) -> int {
+    return 1 + ping(n)
+}
+t := thread ping(100000000)
+print(await t)

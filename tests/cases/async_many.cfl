@@ -1,0 +1,39 @@
+// many tasks at once, and many short ones (stacks are reused)
+woke := 0
+int.long last := 0
+early := 0
+async fn sleeper(int ms) {
+    due := clock() + int.long(ms) * 1000000
+    wait(ms)
+    if clock() < due { early += 1 }
+    woke += 1
+}
+for i in 0..5000 {
+    sleeper(1 + (i * 7919) % 40)
+}
+wait(100)
+print("woke {woke}, early {early}")
+
+async fn quick(int x) -> int.long {
+    return int.long(x) * 2
+}
+int.long sum := 0
+for i in 0..100000 {
+    t := quick(i)
+    sum += await t
+}
+print(sum)
+
+async fn label(int n) -> string {
+    wait(n % 3)
+    return "#{n}"
+}
+text := ""
+for i in 0..300 {
+    t := label(i)
+    text := await t
+}
+print(text)
+for i in 0..300 {
+    label(i)          // results nobody reads are freed
+}

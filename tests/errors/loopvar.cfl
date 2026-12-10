@@ -1,0 +1,2 @@
+// expect: is the loop counter
+for i in 0..3 { i := 5 }

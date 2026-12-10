@@ -1,0 +1,64 @@
+// ints made in a loop and read as wider numbers after it (opt.rs
+// exit_extensions): the loop may keep only their low half, and they're
+// extended again on the way out; counters checked before they step
+fn gcd(int a, int b) -> int {
+    int x := a
+    int y := b
+    while y != 0 {
+        t := x % y
+        x = y
+        y = t
+    }
+    return x
+}
+
+int.long total := 0
+for i in 1 to 300 {
+    for j in -40 to 40 {
+        total += gcd(i * 7919, j * 104729)
+    }
+}
+print(total)
+
+// an int that wraps around inside the loop, read as int.long after it
+int w := 2147483000
+for k in 0..1000 {
+    w += 1000003
+}
+int.long wide := w
+print(w, wide, wide * 2)
+
+// leaving early, through a break, with an int that went negative
+int v := 5
+int steps := 0
+while true {
+    v = v * 3 - 100
+    steps++
+    if v < -1000000 {
+        break
+    }
+}
+int.long lv := v
+print(steps, v, lv - 1)
+
+// divides whose results leave the loop
+int q := 2147483647
+int r := 0
+int.long sum := 0
+for d in 2 to 40 {
+    r = q % d
+    q = q / d + r * 1000
+    sum += r
+}
+int.long lq := q
+print(q, r, sum, lq * 3)
+
+// nested loops: the inner one's int read after the outer one
+int last := 0
+for a in 0..50 {
+    for b in 0..50 {
+        last = a * b - 1250
+    }
+}
+int.long ll := last
+print(last, ll)

@@ -1,0 +1,47 @@
+// x / y and x % y test y == -1 (int's lowest / -1 doesn't fit). When y
+// can't be negative that test goes (opt.rs fold_sign_tests); here are the
+// ways it can be negative after all
+fn div_all(int a, int b) -> string {
+    return "{a / b} {a % b}"
+}
+
+int lowest := -2147483647 - 1
+int m1 := -1
+print(div_all(lowest, m1), div_all(7, m1), div_all(-7, 2))
+
+// a remainder of a negative number is negative; it feeds the divisor
+int x := -1000003
+int y := 97
+int rounds := 0
+while y != 0 {
+    t := x % y
+    x = y
+    y = t
+    rounds++
+}
+print(x, rounds)
+
+// starts never negative, turns negative later through a subtraction
+int z := 50
+int.long acc := 0
+for k in 0..120 {
+    acc += 1000 / (z + 0) + 1000 % (z - 60)
+    z -= 1
+    if z == 0 {
+        z = -1
+    }
+}
+print(acc, z)
+
+// gcd of never-negative numbers, and of mixed signs
+fn gcd(int a, int b) -> int {
+    int p := a
+    int q := b
+    while q != 0 {
+        r := p % q
+        p = q
+        q = r
+    }
+    return p
+}
+print(gcd(1071, 462), gcd(-1071, 462), gcd(1071, -462), gcd(lowest, m1))

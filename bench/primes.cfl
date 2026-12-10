@@ -1,0 +1,14 @@
+fn is_prime(int n) -> bool {
+    if n < 2 { return false }
+    int d := 2
+    while d * d <= n {
+        if n % d == 0 { return false }
+        d++
+    }
+    return true
+}
+int count := 0
+for n in 0..300000 {
+    if is_prime(n) { count++ }
+}
+print(count)

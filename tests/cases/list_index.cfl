@@ -1,0 +1,6 @@
+// exit: 1
+// expect: error: index 3 is outside the list (length 3: indexes go 0 to 2)
+// expect: list_index.cfl:6:7
+xs := [1, 2, 3]
+print(xs[2])
+print(xs[3])

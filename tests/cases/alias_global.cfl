@@ -1,0 +1,17 @@
+// a function that replaces a global while it reads a parameter that came
+// from that global: the call passes a copy
+G := [1, 2, 3]
+fn h(int[] b) {
+    G = [7, 8, 9]
+    zs := [5, 5, 5, 5, 5, 5]
+    print(b, zs.len)
+}
+h(G)
+print(G)
+S := "abc" + "def"
+fn k(string b) {
+    S = "new" + "text"
+    t := "q".repeat(6)
+    print(b, t)
+}
+k(S)

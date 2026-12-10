@@ -1,0 +1,38 @@
+fn add(int a, int b) { return a + b }
+fn greet(string who, string greeting := "hello") {
+    print("{greeting}, {who}")
+}
+fn fib(int n) -> int {
+    if n < 2 { return n }
+    return fib(n - 1) + fib(n - 2)
+}
+fn hurt(mut int hp, int dmg) { hp -= dmg }
+fn shout(mut string s) { s = s + "!" }
+fn first_big(int a, int b, int c) {
+    if a > 10 { return a }
+    if b > 10 { return b }
+    return c
+}
+fn label(int n) -> string { return "#{n}" }
+fn echo(string s) { return s }
+fn show(string s, int times) {
+    for i in 0..times { print(s) }
+}
+print(add(2, 3))
+greet("noa")
+greet("dan", greeting = "shalom")
+greet(greeting = "hey", who = "tal")
+print(fib(20))
+hp := 100
+hurt(hp, 30)
+print(hp)
+word := "hi"
+shout(word)
+shout(word)
+print(word)
+print(first_big(1, 20, 3), first_big(1, 2, 3))
+print(label(7) + label(8))
+e := echo(word)
+print(e)
+show("x{1 + 1}", 2)
+print(label(add(1, 2)).len)

@@ -1,0 +1,29 @@
+// split, words, lines and program arguments
+// args: first "two words" 3 שלום "" "quote\"d" back\slash
+parts := "a,b,,c".split(",")
+print(parts, parts.len)
+print("one two".split(" "), "abc".split("bc"), "x".split(","), "".split(","))
+print("אבג".split(""), "hi".split(""))
+print("  many   spaces\there \n and\tthere ".words())
+print("".words(), "   ".words())
+text := "line one\r\nline two\n\nline four\n"
+for l in text.lines() {
+    print("[{l}]")
+}
+print("no newline".lines(), "".lines())
+int.long total := 0
+for w in "10 20 30".words() {
+    total += w.len
+}
+print(total)
+
+print(args.len)
+for a in args {
+    print("<{a}>")
+}
+if args.len > 1 {
+    print(args[1].upper())
+}
+copy := args
+copy.add("more")
+print(copy.len, args.len)

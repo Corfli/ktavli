@@ -1,0 +1,13 @@
+// sin, cos, tan, atan, atan2, exp, log, pow; 15-digit printing rounds once
+const PI := 3.141592653589793
+print(sin(0), sin(PI / 2), sin(PI / 6), cos(0), cos(PI), tan(PI / 4))
+print(atan(1) * 4, atan2(1, -1), atan2(-1, -1), atan2(0, -1))
+print(exp(0), exp(1), exp(-1), exp(700), exp(-1000), exp(1000))
+print(log(1), log(exp(2)), log2(1024), log10(1000), log(0), log(-1))
+print(pow(2, 10), pow(2, 0.5), pow(-2, 3), pow(-2, 2), pow(-8, 1.0 / 3), pow(0, 0), pow(0, -1), pow(10, -2))
+print(pow(1.5, 1e6), pow(0.5, 1e6), pow(1, 1e308), pow(9, 0.5) == 3, pow(2.5, 2))
+x := 3.0
+y := 4.0
+print(sqrt(pow(x, 2) + pow(y, 2)))
+print(0.1, 2.675, 1e23, 5e-324, 1.7976931348623157e308, 100.0 / 3)
+print(double("0.1") == 0.1, double("9007199254740993") == 9007199254740992.0)

@@ -1,0 +1,6 @@
+// .value of none stops the program, saying where
+// exit: 1
+// expect: this has no value: it's none
+string? s := none
+print("before")
+print(s.value)

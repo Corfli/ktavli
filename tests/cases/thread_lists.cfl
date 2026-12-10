@@ -1,0 +1,83 @@
+// lists of threads: one per part, await gives every result in order;
+// a list that goes away waits for its threads; cores() is at least 1
+fn part(int.long lo, int.long hi) -> int.long {
+    acc := int.long(0)
+    for v in lo..hi {
+        acc += v % 10
+    }
+    return acc
+}
+
+fn label(int k) -> string {
+    return "part {k}"
+}
+
+fn half(int k) -> double {
+    return k / 2.0
+}
+
+fn quiet(int k) {
+    x := k * 2
+}
+
+fn odd(int k) -> bool {
+    return k % 2 == 1
+}
+
+fn nested(int k) -> int {
+    thread int[] inner := []
+    for j in 0..3 {
+        inner.add(thread odd_count(k + j))
+    }
+    odds_seen := 0
+    for c in await inner {
+        odds_seen += c
+    }
+    return odds_seen
+}
+
+fn odd_count(int k) -> int {
+    return k % 2
+}
+
+n := int.long(4_000_000)
+k := cores() + 3
+thread int.long[] parts := []
+for i in 0..k {
+    parts.add(thread part(n * i / k, n * (i + 1) / k))
+}
+print(parts.len == k)
+sums := await parts
+total := int.long(0)
+for s in sums {
+    total += s
+}
+print(total, part(0, n), parts.len)
+
+thread string[] names := [thread label(1), thread label(2)]
+names.add(thread label(3))
+print(await names)
+
+thread double[] halves := []
+for i in 0..4 {
+    halves.add(thread half(i))
+}
+print(await halves)
+
+thread bool[] odds := [thread odd(1), thread odd(2)]
+print(await odds)
+
+thread[] jobs := []
+for i in 0..5 {
+    jobs.add(thread quiet(i))
+}
+await jobs
+
+thread int[] deep := [thread nested(0), thread nested(1)]
+print(await deep)
+
+for round in 0..200 {
+    thread string[] gone := [thread label(round)]
+    gone.add(thread label(round + 1))
+}
+print(cores() >= 1)

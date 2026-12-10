@@ -1,0 +1,38 @@
+x := 5
+a := x.address
+x := 6
+b := x.address
+print(x, a != b)
+x := "now a string"
+print(x)
+score := 10
+won := true
+if won {
+    score := 500
+}
+print(score)
+count := 0
+fn bump() {
+    count := count + 1
+}
+bump()
+bump()
+print(count)
+n := 0
+for i in 0..4 {
+    before := n.address
+    n := n + 1
+    print(n, n.address != before)
+}
+s := "a"
+for i in 0..3 {
+    s := s + "b"
+}
+print(s)
+fn twice(string t) {
+    if t.len > 0 {
+        t := t + t
+    }
+    return t
+}
+print(twice("ab"))

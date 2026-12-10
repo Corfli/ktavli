@@ -1,0 +1,5 @@
+// expect: += on a string in a list needs a simple index
+// expect: store the index first
+fn pick() -> int { return 0 }
+names := ["noa"]
+names[pick()] += "!"

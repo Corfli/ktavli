@@ -1,0 +1,24 @@
+name := "noa"
+greeting := "hi " + name + "!"
+print(greeting)
+name += " levi"
+print(name, name.len)
+h := "שלום"
+print(h, h.len)
+print("tab:\tend")
+print("braces {{like this}}")
+a := "abc"
+b := "ab" + "c"
+print(a == b, a != b, a == "abd")
+s := ""
+for i in 0..5 {
+    s += "{i}"
+}
+print(s)
+c := 'x'
+print("char {c} and {c + 1}")
+t := "copy"
+u := t
+t += "!"
+print(t, u)
+print("n={a.len + 1} ok={a == b}")

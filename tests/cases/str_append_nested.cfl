@@ -1,0 +1,39 @@
+// s += "{...}" appends the interpolation's pieces straight onto s (no
+// string of its own first): every kind of piece, interpolations inside
+// interpolations, and one that reads s itself (that one can't)
+struct P {
+    int x
+    int y
+}
+
+string s := ""
+for i in 0..5 {
+    s += "{i}:{i * 1.5}:{i % 2 == 0}:{'a'},"
+}
+print(s)
+
+string t := "start"
+for i in 0..3 {
+    t += " [{"<{i}>"} {"{"{i * i}"}!"}]"
+}
+print(t)
+
+string u := ""
+p := P(3, 4)
+int[] xs := [1, 2, 3]
+u += "{p} {xs} {xs.len}"
+print(u)
+
+// reads itself: built first, then appended
+string v := "ab"
+for i in 0..3 {
+    v += "{v.len}-{v}|"
+}
+print(v)
+
+// big: crosses a megabyte, so the block grows in place
+string w := ""
+for i in 0..300000 {
+    w += "{i % 1000};"
+}
+print(w.len)

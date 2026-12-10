@@ -1,0 +1,19 @@
+// math builtins, doubles from text, sorting double[]
+print(sqrt(2), sqrt(16), sqrt(-1), sqrt(1e100))
+print(floor(2.7), floor(-2.7), ceil(2.1), ceil(-2.1), floor(5), ceil(1e20))
+print(round(2.5), round(-2.5), round(2.4999), round(-0.4), round(0.49999999999999994), round(1.5))
+print(abs(-3.5), abs(4), abs(-7), abs(int.long(-9000000000)), abs(unsigned int(5)))
+print(min(3, 7), max(3, 7), min(-2.5, 1), max(2, 2.5), min('b', 'a'), max(unsigned int(1), 9))
+print(int(round(9.6)) + 1, round(1e300), floor(0.0 / 0.0))
+print(double("3.25"), double(" -1e3 "), double("0.1") + double("0.2"), double(".5"), double("7"), double("1.5E-3"))
+for t in ["2.5", "abc", "1e", "-.5", "1.2.3", "", "+7", "12345678901234567890"] {
+    print("[{t}] {t.is_double()}")
+}
+xs := [3.5, -1.0, 2.25, -7.75, 0.0, 100.0]
+xs.sort()
+print(xs)
+total := 0.0
+for w in "1.5 2.25 3".words() {
+    total += double(w)
+}
+print(total)

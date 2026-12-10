@@ -1,0 +1,5 @@
+string s := ""
+for i in 0..2000000 {
+    s += "{i % 100},"
+}
+print(s.len)

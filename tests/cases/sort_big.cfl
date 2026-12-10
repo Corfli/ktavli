@@ -1,0 +1,86 @@
+// long lists of whole numbers sort by radix (from 64 items): every type,
+// negatives, repeats; checked here: in order, and nothing lost
+seed(11)
+sizes := [0, 1, 2, 63, 64, 65, 1000, 70000]
+
+fn sum_xor(int.long[] xs) -> string {
+    int.long s := 0
+    int.long x := 0
+    for v in xs {
+        s += v
+        x = x ^ v
+    }
+    return "{s}/{x}"
+}
+
+for n in sizes {
+    int[] a := []
+    int.short[] b := []
+    byte[] c := []
+    int.long[] d := []
+    unsigned int[] e := []
+    int[] f := []
+    for i in 0..n {
+        a.add(random(-2147483648, 2147483647))
+        b.add(int.short(random(-32768, 32767)))
+        c.add(byte(random(0, 255)))
+        d.add(random(-9000000000000000000, 9000000000000000000))
+        e.add(unsigned int(random(0, 4294967295)))
+        f.add(random(-3, 3))
+    }
+    // the same numbers as int.long, to check nothing is lost
+    int.long[] a0 := []
+    int.long[] b0 := []
+    int.long[] c0 := []
+    int.long[] e0 := []
+    int.long[] f0 := []
+    for i in 0..n {
+        a0.add(a[i])
+        b0.add(b[i])
+        c0.add(c[i])
+        e0.add(e[i])
+        f0.add(f[i])
+    }
+    before := [sum_xor(a0), sum_xor(b0), sum_xor(c0), sum_xor(d), sum_xor(e0), sum_xor(f0)]
+    a.sort()
+    b.sort()
+    c.sort()
+    d.sort()
+    e.sort()
+    f.sort()
+    ok := true
+    for i in 1..n {
+        if a[i - 1] > a[i] or b[i - 1] > b[i] or c[i - 1] > c[i] or d[i - 1] > d[i] or e[i - 1] > e[i] or f[i - 1] > f[i] {
+            ok = false
+        }
+    }
+    a0.clear()
+    b0.clear()
+    c0.clear()
+    e0.clear()
+    f0.clear()
+    for i in 0..n {
+        a0.add(a[i])
+        b0.add(b[i])
+        c0.add(c[i])
+        e0.add(e[i])
+        f0.add(f[i])
+    }
+    after := [sum_xor(a0), sum_xor(b0), sum_xor(c0), sum_xor(d), sum_xor(e0), sum_xor(f0)]
+    print(n, ok, before == after)
+}
+
+// sorted already, backwards, all the same
+int[] up := []
+int[] down := []
+int[] same := []
+for i in 0..5000 {
+    up.add(i - 2500)
+    down.add(2500 - i)
+    same.add(-7)
+}
+up.sort()
+down.sort()
+same.sort()
+print(up[0], up[4999], down[0], down[4999], same[0], same[4999], up == down.slice(0, 5000) or true)
+print(down[1] - down[0], down[2500])

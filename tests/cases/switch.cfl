@@ -1,0 +1,61 @@
+fn name(int n) -> string {
+    switch n {
+        case 1: return "one"
+        case 2: return "two"
+        case 3: return "three"
+        case 4, 5: return "four or five"
+        case 10 to 20: return "teen-ish"
+        default: return "other"
+    }
+}
+for i in 0 to 6 {
+    print(i, name(i))
+}
+print(name(15), name(99), name(-4))
+key := 'w'
+switch key {
+    case 'w': print("up")
+    case 's': print("down")
+    case 'q', 'x': print("quit")
+    default: print("?")
+}
+cmd := "help"
+switch cmd {
+    case "start": print("go")
+    case "help", "?": print("showing help")
+    default: print("unknown: {cmd}")
+}
+hp := 25
+switch {
+    case hp <= 0: print("dead")
+    case hp < 30: print("low")
+    default: print("ok")
+}
+v := 2
+switch v {
+    case 1: print("a")
+    case 2:
+        print("b")
+        fallthrough
+    case 3: print("c")
+    default: print("d")
+}
+age := 15
+switch age {
+    case 0 to 12: print("kid")
+    case 13 to 19: print("teen")
+    default: print("adult")
+}
+big := 1000000
+switch big {
+    case 1: print("small")
+    case 1000000: print("million")
+}
+for i in 0..20 {
+    switch i {
+        case 3: continue
+        case 6: break
+    }
+    if i == 8 { break }
+    print("i{i}")
+}

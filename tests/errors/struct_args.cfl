@@ -1,0 +1,3 @@
+// expect: Point has no field `z`
+struct Point { int x; int y }
+p := Point(1, z = 2)

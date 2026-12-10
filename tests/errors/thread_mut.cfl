@@ -1,0 +1,8 @@
+// expect: `grow` can't run on a thread: it has a mut parameter
+fn grow(mut int x) -> int {
+    x += 1
+    return x
+}
+n := 1
+t := thread grow(n)
+print(await t)

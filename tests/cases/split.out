@@ -1,0 +1,21 @@
+["a", "b", "", "c"] 4
+["one", "two"] ["a", ""] ["x"] [""]
+["א", "ב", "ג"] ["h", "i"]
+["many", "spaces", "here", "and", "there"]
+[] []
+[line one]
+[line two]
+[]
+[line four]
+["no newline"] []
+6
+7
+<first>
+<two words>
+<3>
+<שלום>
+<>
+<quote"d>
+<back\slash>
+TWO WORDS
+8 7

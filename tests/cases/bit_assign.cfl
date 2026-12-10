@@ -1,0 +1,27 @@
+// |= &= ^= <<= >>= on variables, list items and struct fields
+struct Flags {
+    int bits
+}
+x := 0b1100
+x |= 0b0011
+print(x)
+x &= 0b1010
+print(x)
+x ^= 0xFF
+print(x)
+x <<= 4
+print(x)
+x >>= 6
+print(x)
+x %= 7
+print(x)
+int[] xs := [1, 2, 4]
+xs[1] |= 8
+xs[2] <<= 3
+print(xs)
+f := Flags(bits = 1)
+f.bits |= 6
+f.bits >>= 1
+print(f.bits)
+y := 5
+print(y << 2 >= 20, 1 << 3)

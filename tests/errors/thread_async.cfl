@@ -1,0 +1,7 @@
+// expect: `load` is an async fn; thread starts a plain fn
+async fn load() -> int {
+    wait(1)
+    return 1
+}
+t := thread load()
+print(await t)

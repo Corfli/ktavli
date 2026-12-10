@@ -1,0 +1,50 @@
+// loops whose values pass along in a ring (x, y = y, x % y) run as two
+// copies of themselves (opt.rs unroll_rotations): leaving from either copy,
+// odd and even numbers of rounds, rings of two and three
+fn gcd(int a, int b) -> int {
+    int x := a
+    int y := b
+    while y != 0 {
+        t := x % y
+        x = y
+        y = t
+    }
+    return x
+}
+
+int.long total := 0
+for i in 1 to 60 {
+    for j in 1 to 60 {
+        total += gcd(i * 7, j * 5)
+    }
+}
+print(total, gcd(1071, 462), gcd(462, 1071), gcd(5, 0), gcd(0, 5), gcd(-48, 18))
+
+// a ring of two that adds: fibonacci, stopping on odd and even rounds
+fn fib(int n) -> int.long {
+    int.long a := 0
+    int.long b := 1
+    int k := 0
+    while k < n {
+        c := a + b
+        a = b
+        b = c
+        k++
+    }
+    return a
+}
+print(fib(0), fib(1), fib(2), fib(10), fib(11), fib(90))
+
+// a ring of three
+int p := 1
+int q := 2
+int r := 3
+int rounds := 0
+while rounds < 7 {
+    s := p * 10 + q
+    p = q
+    q = r
+    r = s % 1000
+    rounds++
+}
+print(p, q, r)

@@ -1,0 +1,5 @@
+// exit: 1
+// expect: error: index 2 is outside the list (length 2: indexes go 0 to 1)
+// expect: list_temp_range.cfl:5:7
+print("a b".words()[1])
+print("a b".words()[2])

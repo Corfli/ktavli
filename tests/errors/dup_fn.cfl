@@ -1,0 +1,3 @@
+// expect: function `f` is defined twice
+fn f() { }
+fn f() { }

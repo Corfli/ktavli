@@ -1,0 +1,52 @@
+// s += ... adds to the string where it is; it has to behave exactly like
+// making a new string each time
+s := "start"
+t := s
+s += "-a"
+print(s, t)
+e := ""
+e += "x"
+e += ""
+print(e, e.len)
+s += s
+print(s)
+s += "{s.len}:{s}"
+print(s)
+fn grow(mut string w, int n) {
+    for i in 0..n {
+        w += "{i}"
+    }
+}
+g := "g"
+grow(g, 12)
+print(g)
+big := ""
+for i in 0..100000 {
+    big += "ab"
+}
+print(big.len, big.slice(0, 6), big.slice(199994, 200000))
+words := ["one", "two", "three"]
+joined := ""
+for w in words {
+    joined += w
+    joined += ","
+}
+print(joined)
+many := [""]
+for i in 0..300 {
+    many.add("")
+}
+for round in 0..5 {
+    for k in 0..many.len {
+        many[k] += "{round}"
+    }
+}
+print(many[0], many[300], many.len)
+struct Box {
+    string text
+}
+b := Box("b")
+for i in 0..4 {
+    b.text += "{i}"
+}
+print(b.text)

@@ -1,0 +1,4 @@
+// expect: there's no method `.uper()`
+// expect: did you mean `.upper()`?
+s := "hi"
+print(s.uper())

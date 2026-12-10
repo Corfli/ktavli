@@ -1,0 +1,4 @@
+// expect: this is int?: maybe a value, maybe none
+// expect: use .value
+int? age := 5
+print(age.len)

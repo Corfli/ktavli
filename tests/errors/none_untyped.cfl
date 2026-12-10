@@ -1,0 +1,2 @@
+// expect: `none` needs to know what it's none of
+x := none

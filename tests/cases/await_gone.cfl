@@ -1,0 +1,12 @@
+// exit: 1
+// expect: there's no task here to await
+async fn job() -> int {
+    wait(2)
+    return 7
+}
+fn take() -> int {
+    return await t
+}
+t := job()
+print(take())
+print(take())

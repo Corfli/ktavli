@@ -1,0 +1,10 @@
+total := 0
+fn add(int n) { total += n }
+add(5)
+add(10)
+print(total)
+name := "x"
+fn rename() { name = name + "y" }
+rename()
+rename()
+print(name)

@@ -1,0 +1,11 @@
+// expect: `count_up` can't run on a thread: it calls `bump`, which uses `count`, a variable of the whole program
+fn bump() -> int {
+    count += 1
+    return count
+}
+fn count_up() -> int {
+    return bump()
+}
+count := 0
+t := thread count_up()
+print(await t)

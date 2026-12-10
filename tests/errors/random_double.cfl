@@ -1,0 +1,3 @@
+// expect: random(a, b) gives whole numbers, so a and b are whole numbers, not double
+// expect: for a double between a and b: a + random() * (b - a)
+print(random(1.5, 2.5))

@@ -1,0 +1,2 @@
+// expect: can't use & on double
+print(5.5 & 2.0)

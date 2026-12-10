@@ -1,0 +1,4 @@
+// expect: sqrt works on doubles, not int.long
+// expect: convert it first: double(x)
+int.long big := 5
+print(sqrt(big))

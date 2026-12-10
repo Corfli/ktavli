@@ -1,0 +1,8 @@
+string a
+int b
+input(a)
+input(b)
+print("[{a}] {b + 1}")
+string last
+ok := input(last)
+print(ok, "[{last}]")

@@ -1,0 +1,6 @@
+// expect: .pop() doesn't work on a list of threads
+fn work(int k) -> int {
+    return k
+}
+thread int[] ts := [thread work(1)]
+x := ts.pop()

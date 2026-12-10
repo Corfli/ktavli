@@ -1,0 +1,7 @@
+include game\player.cfl
+include utils.cfl
+p := new_hp()
+p := hurt(p, 80)
+print(p)
+print(twice(21))
+print(shout("hey"))

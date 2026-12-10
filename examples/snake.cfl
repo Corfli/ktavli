@@ -1,0 +1,481 @@
+// Snake for the terminal.
+//
+//     corfli run examples/snake.cfl
+//     corfli run examples/snake.cfl -- 32 20     (a bigger board: width height)
+//
+// Arrow keys or w a s d steer, p or space pauses, q gives up. Each apple
+// makes the snake longer and a little faster. After every fifth apple a
+// yellow bonus shows up for a while. The best score is kept in
+// snake_best.txt.
+
+enum Dir { up, down, left, right }
+
+// what a cell of the board shows
+enum Cell { empty, body, head, food, bonus, crash }
+
+struct Point {
+    int x
+    int y
+}
+
+struct Game {
+    int width
+    int height
+    int speed := 2          // 1 slow, 2 normal, 3 fast
+    bool walls := true      // without walls the snake comes out the other side
+    Point[] body            // body[0] is the head
+    bool[] taken            // one for each cell, true where the snake is
+    Dir dir := Dir.right
+    Dir[] turns             // turns pressed since the last step
+    Point food
+    Point bonus
+    int bonus_left          // steps until the bonus goes away; 0: none
+    int eaten
+    int score
+    bool over
+    bool won
+    bool gave_up
+}
+
+const BEST_FILE := "snake_best.txt"
+
+// the board in cells; a cell is two letters wide, so it comes out square
+board_w := 24
+board_h := 16
+if args.len == 2 and args[0].is_int() and args[1].is_int() {
+    board_w = min(max(int(args[0]), 16), 60)
+    board_h = min(max(int(args[1]), 14), 40)
+}
+chosen_speed := 2
+chosen_walls := true
+best := load_best()
+
+// ---------- the game ----------
+
+fn Point.next(self, Dir d) -> Point {
+    switch d {
+        case Dir.up:
+            return Point(self.x, self.y - 1)
+        case Dir.down:
+            return Point(self.x, self.y + 1)
+        case Dir.left:
+            return Point(self.x - 1, self.y)
+        default:
+            return Point(self.x + 1, self.y)
+    }
+}
+
+// up and down: 0, left and right: 1
+fn axis(Dir d) -> int {
+    return int(d) / 2
+}
+
+fn Game.at(self, Point p) -> int {
+    return p.y * self.width + p.x
+}
+
+fn Game.setup(mut self) {
+    for i in 0..self.width * self.height {
+        self.taken.add(false)
+    }
+    for i in 0..4 {
+        p := Point(self.width / 3 - i, self.height / 2)
+        self.body.add(p)
+        self.taken[self.at(p)] = true
+    }
+    self.food = self.free_cell()
+}
+
+fn Game.is_free(self, Point p) -> bool {
+    if self.taken[self.at(p)] or p == self.food {
+        return false
+    }
+    return self.bonus_left == 0 or p != self.bonus
+}
+
+// a random free cell, every one as likely; (-1, -1) when there's none
+fn Game.free_cell(self) -> Point {
+    n := 0
+    for y in 0..self.height {
+        for x in 0..self.width {
+            if self.is_free(Point(x, y)) { n++ }
+        }
+    }
+    if n > 0 {
+        pick := random(1, n)
+        for y in 0..self.height {
+            for x in 0..self.width {
+                if self.is_free(Point(x, y)) {
+                    pick--
+                    if pick == 0 { return Point(x, y) }
+                }
+            }
+        }
+    }
+    return Point(-1, -1)
+}
+
+// Turns wait for their step, so two quick keys (up, then left) both
+// count. Turning back into the snake, or the way it already goes, doesn't.
+fn Game.steer(mut self, Dir d) {
+    last := self.dir
+    if self.turns.len > 0 {
+        last = self.turns[self.turns.len - 1]
+    }
+    if axis(d) != axis(last) and self.turns.len < 3 {
+        self.turns.add(d)
+    }
+}
+
+fn Game.step(mut self) {
+    if self.turns.len > 0 {
+        self.dir = self.turns.remove(0)
+    }
+    head := self.body[0].next(self.dir)
+    if not self.walls {
+        head = Point((head.x + self.width) % self.width, (head.y + self.height) % self.height)
+    }
+    if head.x < 0 or head.y < 0 or head.x >= self.width or head.y >= self.height {
+        self.over = true
+        return
+    }
+    // the tail moves on with the head, so the head may go where the tail
+    // just was; not when the snake grows, though
+    grows := head == self.food
+    tail := self.body[self.body.len - 1]
+    if not grows {
+        self.taken[self.at(tail)] = false
+    }
+    if self.taken[self.at(head)] {
+        self.taken[self.at(tail)] = true
+        self.over = true
+        return
+    }
+    paint(self.body[0], Cell.body)
+    self.body.insert(0, head)
+    self.taken[self.at(head)] = true
+    paint(head, Cell.head)
+
+    if grows {
+        self.eaten++
+        self.score += 10 * self.speed
+        if self.eaten % 5 == 0 and self.bonus_left == 0 {
+            self.bonus = self.free_cell()
+            if self.bonus.x >= 0 {
+                self.bonus_left = self.width + self.height
+                paint(self.bonus, Cell.bonus)
+            }
+        }
+        self.food = self.free_cell()
+        if self.food.x < 0 {
+            self.won = true
+            self.over = true
+            return
+        }
+        paint(self.food, Cell.food)
+    } else {
+        self.body.pop()
+        if tail != head {
+            paint(tail, Cell.empty)
+        }
+    }
+
+    if self.bonus_left > 0 {
+        if head == self.bonus {
+            self.score += 50 * self.speed
+            self.bonus_left = 0
+        } else {
+            self.bonus_left--
+            if self.bonus_left == 0 {
+                paint(self.bonus, Cell.empty)
+            }
+        }
+    }
+}
+
+// milliseconds a step takes: less as the snake grows, down to half
+fn Game.tick_ms(self) -> int {
+    start := 115
+    if self.speed == 1 { start = 160 }
+    if self.speed == 3 { start = 75 }
+    return max(start - self.eaten * 2, start / 2)
+}
+
+// ---------- drawing ----------
+//
+// Row 0 is the score, row 1 the top of the frame, then the board, the
+// bottom of the frame and a line of help. Only cells that change are
+// drawn again, so nothing flickers.
+
+fn paint(Point p, Cell c) {
+    cursor(4 + p.x * 2, 2 + p.y)
+    switch c {
+        case Cell.empty:
+            color("reset")
+            print("  ")
+        case Cell.body:
+            color("black", "green")
+            print("  ")
+        case Cell.head:
+            color("black", "bright_green")
+            print("  ")
+        case Cell.food:
+            color("black", "red")
+            print("  ")
+        case Cell.bonus:
+            color("black", "bright_yellow")
+            print("  ")
+        case Cell.crash:
+            color("bright_white", "red")
+            print("><")
+    }
+    color("reset")
+}
+
+// a solid frame with walls; dots without them
+fn frame(bool walls) {
+    fill := ". "
+    if walls {
+        color("black", "white")
+        fill = "  "
+    } else {
+        color("gray")
+    }
+    edge := fill.repeat(board_w + 2)
+    cursor(2, 1)
+    print(edge)
+    for y in 0..board_h {
+        cursor(2, 2 + y)
+        print(fill)
+        cursor(4 + board_w * 2, 2 + y)
+        print(fill)
+    }
+    cursor(2, 2 + board_h)
+    print(edge)
+    color("reset")
+}
+
+fn status(Game g) {
+    cursor(2, 0)
+    color("bright_green")
+    print("SNAKE")
+    color("reset")
+    top := max(best, g.score)
+    extra := ""
+    if g.bonus_left > 0 {
+        extra = "bonus {g.bonus_left}"
+    }
+    cursor(9, 0)
+    print("  score {g.score:<6} best {top:<6} length {g.body.len:<5} {extra:<10}")
+}
+
+fn help_line(string text) {
+    cursor(2, board_h + 3)
+    color("gray")
+    print(text + " ".repeat(max(0, board_w * 2 + 4 - text.len)))
+    color("reset")
+}
+
+fn centered(string s, int w) -> string {
+    left := max(0, (w - s.len) / 2)
+    return " ".repeat(left) + s + " ".repeat(max(0, w - s.len - left))
+}
+
+// a box of text in the middle of the board
+fn banner(string[] lines) {
+    w := min(board_w * 2, 38)
+    x := 4 + (board_w * 2 - w) / 2
+    y := 2 + (board_h - lines.len - 2) / 2
+    color("black", "bright_white")
+    cursor(x, y)
+    print(" ".repeat(w))
+    for i, l in lines {
+        cursor(x, y + 1 + i)
+        print(centered(l, w))
+    }
+    cursor(x, y + 1 + lines.len)
+    print(" ".repeat(w))
+    color("reset")
+}
+
+fn draw_game(Game g) {
+    clear()
+    frame(g.walls)
+    for i, p in g.body {
+        if i == 0 {
+            paint(p, Cell.head)
+        } else {
+            paint(p, Cell.body)
+        }
+    }
+    paint(g.food, Cell.food)
+    if g.bonus_left > 0 {
+        paint(g.bonus, Cell.bonus)
+    }
+    status(g)
+    help_line("arrows or wasd: steer   p: pause   q: give up")
+}
+
+// ---------- screens ----------
+
+fn speed_name(int s) -> string {
+    switch s {
+        case 1: return "slow"
+        case 3: return "fast"
+        default: return "normal"
+    }
+}
+
+fn menu_line(int at, int row, string name, string value) {
+    cursor(4 + (board_w * 2 - 21) / 2, 8 + at)
+    if at == row {
+        color("black", "bright_green")
+    }
+    print(" {name:<7}< {centered(value, 8)} > ")
+    color("reset")
+}
+
+// the start screen; false when the player wants to stop
+fn title() -> bool {
+    row := 0
+    while true {
+        clear()
+        frame(chosen_walls)
+        x := 4 + (board_w * 2 - 25) / 2
+        color("bright_green")
+        cursor(x, 3)
+        print(r" ___ _  _   _   _  _____")
+        cursor(x, 4)
+        print(r"/ __| \| | /_\ | |/ / __|")
+        cursor(x, 5)
+        print(r"\__ \ .` |/ _ \| ' <| _|")
+        cursor(x, 6)
+        print(r"|___/_|\_/_/ \_\_|\_\___|")
+        color("reset")
+        walls_text := "off"
+        if chosen_walls { walls_text = "on" }
+        menu_line(0, row, "speed", speed_name(chosen_speed))
+        menu_line(1, row, "walls", walls_text)
+        cursor(4, 11)
+        print(centered("best {best}", board_w * 2))
+        cursor(4, 13)
+        color("gray")
+        print(centered("enter: play   q: quit", board_w * 2))
+        color("reset")
+        help_line("up, down: choose   left, right: change")
+
+        k := key()
+        if k == "up" or k == "w" or k == "down" or k == "s" or k == "tab" {
+            row = 1 - row
+        } else if k == "left" or k == "a" or k == "right" or k == "d" {
+            if row == 1 {
+                chosen_walls = not chosen_walls
+            } else if k == "left" or k == "a" {
+                chosen_speed = max(1, chosen_speed - 1)
+            } else {
+                chosen_speed = min(3, chosen_speed + 1)
+            }
+        } else if k == "enter" or k == " " {
+            return true
+        } else if k == "q" or k == "esc" or k == "" {
+            return false
+        }
+    }
+    return false
+}
+
+fn play(mut Game g) {
+    draw_game(g)
+    next := clock() + 700_000_000      // a moment to get ready
+    while not g.over {
+        // keys, until it's time for the next step
+        while not g.over and clock() < next {
+            k := key(int((next - clock() + 999_999) / 1_000_000))
+            if k == "" {
+                // the time is up, or the input has ended (a file or a pipe)
+                if clock() < next {
+                    wait(int((next - clock()) / 1_000_000))
+                }
+            } else if k == "up" or k == "w" {
+                g.steer(Dir.up)
+            } else if k == "down" or k == "s" {
+                g.steer(Dir.down)
+            } else if k == "left" or k == "a" {
+                g.steer(Dir.left)
+            } else if k == "right" or k == "d" {
+                g.steer(Dir.right)
+            } else if k == "p" or k == " " {
+                banner(["paused", "", "press a key to go on"])
+                key()
+                draw_game(g)
+                next = clock() + 400_000_000
+            } else if k == "q" or k == "esc" {
+                g.gave_up = true
+                g.over = true
+            }
+        }
+        if not g.over {
+            g.step()
+            status(g)
+            // a slow terminal makes the game slower, not jumpy
+            next = max(next + g.tick_ms() * 1_000_000, clock())
+        }
+    }
+}
+
+// what's next: 0 play again, 1 the start screen, 2 stop
+fn game_over(Game g) -> int {
+    if not g.won and not g.gave_up {
+        paint(g.body[0], Cell.crash)
+    }
+    status(g)
+    first := "game over"
+    if g.won {
+        first = "the board is full: you win!"
+    } else if g.gave_up {
+        first = "you gave up"
+    }
+    second := "{g.score} points"
+    if g.score > best {
+        best = g.score
+        write_file(BEST_FILE, "{best}\n")
+        second += ", a new best!"
+    }
+    wait(400)
+    while key(0) != "" {}           // keys pressed while crashing don't count
+    banner([first, "", second, "", "enter: again   m: menu   q: quit"])
+    help_line("")
+    while true {
+        k := key()
+        if k == "enter" or k == " " or k == "r" { return 0 }
+        if k == "m" or k == "esc" { return 1 }
+        if k == "q" or k == "" { return 2 }
+    }
+    return 2
+}
+
+fn load_best() -> int {
+    if file_exists(BEST_FILE) {
+        s := read_file(BEST_FILE).trim()
+        if s.is_int() { return int(s) }
+    }
+    return 0
+}
+
+// ---------- start ----------
+
+hide_cursor()
+playing := title()
+while playing {
+    game := Game(width = board_w, height = board_h, speed = chosen_speed, walls = chosen_walls)
+    game.setup()
+    play(game)
+    choice := game_over(game)
+    if choice == 1 {
+        playing = title()
+    } else if choice == 2 {
+        playing = false
+    }
+}
+clear()
+print("best score: {best}")

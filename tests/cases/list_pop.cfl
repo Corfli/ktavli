@@ -1,0 +1,5 @@
+// exit: 1
+// expect: pop() on an empty list
+xs := [1]
+print(xs.pop())
+print(xs.pop())

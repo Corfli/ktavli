@@ -1,0 +1,3 @@
+// expect: a string's letters can't be changed one by one
+s := "abc"
+s[0] = 'x'

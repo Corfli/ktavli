@@ -1,0 +1,10 @@
+// expect: only something kept in a variable can be changed
+// expect: `p` is a read-only parameter
+struct Point { int x; int y }
+fn Point.move(mut self) {
+    self.x++
+}
+Point(1, 2).move()
+fn f(Point p) {
+    p.move()
+}

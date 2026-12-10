@@ -1,0 +1,64 @@
+enum Dir { up, down, left, right }
+enum Light {
+    red
+    yellow
+    green
+}
+
+struct Snake {
+    string name
+    Dir dir := Dir.right
+    Light light
+}
+
+fn turn(Dir d) -> Dir {
+    switch d {
+        case Dir.up:
+            return Dir.right
+        case Dir.right:
+            return Dir.down
+        case Dir.down:
+            return Dir.left
+        default:
+            return Dir.up
+    }
+}
+
+fn Snake.step(mut self) {
+    self.dir = turn(self.dir)
+}
+
+d := Dir.up
+print(d, d == Dir.up, d != Dir.down)
+for i in 0..5 {
+    d = turn(d)
+    print(d)
+}
+s := Snake("noa")
+print(s)
+s.step()
+s.light = Light.green
+print(s.dir, s.light, s == Snake("noa", Dir.down, Light.green))
+print("going {s.dir}, light {s.light}")
+Dir later
+print(later)
+print(int(Dir.right), "{Dir.left}", string(Light.yellow).len)
+
+// lists of them
+moves := [Dir.up, Dir.left, Dir.up]
+moves.add(Dir.down)
+print(moves, moves.len, moves[1], moves.contains(Dir.right), moves.contains(Dir.down))
+moves.sort()
+print(moves, moves == [Dir.up, Dir.up, Dir.down, Dir.left])
+int ups := 0
+for m in moves {
+    if m == Dir.up {
+        ups++
+    }
+}
+moves[0] = Dir.right
+print(ups, moves[0])
+struct Plan { string who; Dir[] steps }
+print(Plan("tal", [Dir.left, Dir.right]))
+Light[] none
+print(none)

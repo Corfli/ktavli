@@ -1,0 +1,39 @@
+// for c in s: in place when s can't change, a copy when it does
+s := "héllo שלום ₪!"
+n := 0
+for c in s {
+    n += 1
+}
+print(n, s.len)
+for i, c in s {
+    if c == ' ' {
+        continue
+    }
+    if c != s[i] {
+        print("mismatch at {i}")
+    }
+}
+out := ""
+for c in s {
+    out += "{c}."
+    s += "x"
+}
+print(out)
+print(s)
+for c in "" {
+    print("never")
+}
+for c in "abc".upper() {
+    print(c)
+}
+// a global walked by a function that changes it: the loop has its own copy
+g := "abc"
+fn grow() {
+    g += "d"
+}
+k := 0
+for c in g {
+    grow()
+    k += 1
+}
+print(k, g)

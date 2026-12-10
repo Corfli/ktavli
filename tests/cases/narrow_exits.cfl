@@ -1,0 +1,42 @@
+// small ints that wrap inside an inner loop and are read by the loop
+// around it (opt.rs exit_extensions adds a block on the way out; narrow
+// has to see it, or the inner loop's wrap goes): the fuzzer's case 75
+int.short k := 11
+int w := 0
+while w < 6 {
+    w++
+    print(k * 2, k / 3, k % 5)
+    for i in -2..2 {
+        k -= (-k)
+    }
+}
+
+byte b := 7
+int.long sum := 0
+for r in 0..5 {
+    for i in 0..3 {
+        b += 100
+    }
+    sum += b
+    print(b, b / 3, sum)
+}
+
+int big := 2147483000
+for r in 0..4 {
+    for i in 0..3 {
+        big += 300
+    }
+    int.long wide := big
+    print(big, wide / 7, big % 1000)
+}
+
+// three deep: the innermost value read two loops out
+int.short s := 30000
+for a in 0..3 {
+    for c in 0..2 {
+        for d in 0..2 {
+            s += 1000
+        }
+    }
+    print(s, s / 10)
+}

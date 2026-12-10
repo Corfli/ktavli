@@ -1,0 +1,5 @@
+// exit: 1
+// expect: out of memory
+// a string over 2 GB stops the program cleanly
+x := "ab".repeat(1500000000)
+print(x.len)

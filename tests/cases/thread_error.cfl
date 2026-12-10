@@ -1,0 +1,9 @@
+// exit: 1
+// expect: index 5 is outside the list (length 3: indexes go 0 to 2)
+// an error in a thread stops the whole program, with the thread's line
+fn bad(int k) -> int {
+    int[] xs := [1, 2, 3]
+    return xs[k]
+}
+t := thread bad(5)
+print(await t)
