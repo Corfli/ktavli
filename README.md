@@ -44,7 +44,7 @@ cd ktavli
 cargo build --release      # target/release/ktavli
 ```
 
-Ktavli הוא פיצול (fork) של Corfli. הקומפיילר זהה: אותו מהדר, אותה
+Ktavli הוא פיצול (fork) של [Corfli](https://github.com/Corfli/corfli). הקומפיילר זהה: אותו מהדר, אותה
 מהירות (ברמה של gcc -O2) ואותם קבצים זעירים ("שלום, עולם" שוקל 295 בתים).
 רק המילים בעברית.
 
