@@ -28,6 +28,7 @@ impl<'a> Gen<'a> {
     pub(crate) fn emit_rt(&mut self, r: Rt) {
         match r {
             Rt::Write => self.rt_write(),
+            Rt::Bidi => self.rt_bidi(),
             Rt::Panic => {
                 // rdi = message, rsi = length
                 self.a.mov(Rdx, Rsi);
@@ -523,7 +524,9 @@ impl<'a> Gen<'a> {
                     self.a.test32(Rax, Rax);
                     self.a.jcc(Cc::E, done);
                     self.a.mov32(R15, Rax);
+                    // 2 bytes a unit for the text, 2 more for Bidi to work in
                     self.a.lea(Rdi, mi(R15, R15, 1, 0));
+                    self.a.alu(Alu::Add, Rdi, Rdi);
                     self.call_rt(Rt::Alloc);
                     self.a.mov(Rbx, Rax);
                     self.a.movi(Rcx, 65001);
@@ -533,6 +536,12 @@ impl<'a> Gen<'a> {
                     self.a.mov(R10, Rbx);
                     self.a.mov(R11, R15);
                     self.win_call("MultiByteToWideChar", &[R10, R11]);
+                    // cmd can't show right-to-left text: Hebrew lines go in
+                    // display order (only here, for a real console)
+                    self.a.mov(Rdi, Rbx);
+                    self.a.mov32(Rsi, R15);
+                    self.a.lea(Rdx, mi(Rbx, R15, 2, 0));
+                    self.call_rt(Rt::Bidi);
                     self.a.mov(Rcx, R14);
                     self.a.mov(Rdx, Rbx);
                     self.a.mov32(R8, R15);

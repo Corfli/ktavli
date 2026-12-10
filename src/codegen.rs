@@ -284,6 +284,8 @@ pub(crate) enum Rt {
     ListFindNested(u16),
     /// an optional's text: its value, or none (raw: as print shows it alone)
     SbOpt(u16, bool),
+    /// Hebrew in the Windows console: a line in display order (bidi.rs)
+    Bidi,
 }
 
 /// Where a slot's value is (see slot_loc).

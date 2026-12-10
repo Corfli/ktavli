@@ -2,6 +2,7 @@
 // a debug build. Everything (compiler, assembler, linker) is in this binary.
 
 mod ast;
+mod bidi;
 mod check;
 mod codegen;
 mod diag;
