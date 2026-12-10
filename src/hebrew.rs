@@ -433,6 +433,21 @@ impl<'a> Rw<'a> {
             if !matches!(t.tok, Tok::Ident(_) | Tok::Comma) {
                 self.for_state = 0;
             }
+            // `פעולה f() מחזירה שלם?` + line end: the lexer drops a line end
+            // after `?`, so the text says where the header's line ended
+            if self.blocks
+                && self.pending.is_some()
+                && !matches!(self.pending, Some(Kind::Else))
+                && !matches!(t.tok, Tok::Newline | Tok::LBrace | Tok::Colon | Tok::Eof)
+            {
+                if let Some(Token { tok: Tok::Question, span: q }) = self.out.last().cloned() {
+                    let gap = self.file_text.get(q.hi as usize..t.span.lo as usize).unwrap_or("");
+                    if gap.contains('\n') {
+                        self.edit(q.hi, q.hi, " {");
+                        self.open(q);
+                    }
+                }
+            }
             match t.tok {
                 Tok::Eof => {
                     if self.blocks && !self.stack.is_empty() {
