@@ -1,7 +1,7 @@
-// Snake for the terminal (snake.cfl, turned into Hebrew by: hebrewlang convert examples/snake.cfl).
+// Snake for the terminal (snake.cfl, turned into Hebrew by: ktavli convert examples/snake.cfl).
 //
-//     hebrewlang run examples/snake.heb
-//     hebrewlang run examples/snake.heb -- 32 20     (a bigger board: width height)
+//     ktavli run examples/snake.heb
+//     ktavli run examples/snake.heb -- 32 20     (a bigger board: width height)
 //
 // Arrow keys or w a s d steer, p or space pauses, q gives up. Each apple
 // makes the snake longer and a little faster. After every fifth apple a

@@ -1,11 +1,11 @@
 [package]
-name = "hebrewlang"
+name = "ktavli"
 version = "0.1.0"
 edition = "2021"
-description = "Compiler for hebrewlang, a programming language written in Hebrew (a fork of Corfli)"
+description = "Compiler for ktavli, a programming language written in Hebrew (a fork of Corfli)"
 
 [[bin]]
-name = "hebrewlang"
+name = "ktavli"
 path = "src/main.rs"
 
 [dependencies]

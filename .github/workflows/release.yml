@@ -10,11 +10,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            bin: target/release/hebrewlang
-            asset: hebrewlang-linux-x86_64
+            bin: target/release/ktavli
+            asset: ktavli-linux-x86_64
           - os: windows-latest
-            bin: target/release/hebrewlang.exe
-            asset: hebrewlang-windows-x86_64.exe
+            bin: target/release/ktavli.exe
+            asset: ktavli-windows-x86_64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

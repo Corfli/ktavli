@@ -1,7 +1,7 @@
 // What a program built from a .heb file says when it runs: its runtime
 // errors, `קלוט`'s "please enter …" and how it prints true/false/none are
 // Hebrew. A program built from an English .cfl file stays English.
-// HEBREWLANG_RUNTIME=en keeps a .heb program English too (the tests compare
+// KTAVLI_RUNTIME=en keeps a .heb program English too (the tests compare
 // the Hebrew copies of every test program with the English output).
 
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -10,7 +10,7 @@ static ON: AtomicBool = AtomicBool::new(false);
 
 /// Set once per build: is the program's first file a .heb one?
 pub fn set(hebrew: bool) {
-    let english = std::env::var("HEBREWLANG_RUNTIME").map(|v| v == "en").unwrap_or(false);
+    let english = std::env::var("KTAVLI_RUNTIME").map(|v| v == "en").unwrap_or(false);
     ON.store(hebrew && !english, Ordering::Relaxed);
 }
 

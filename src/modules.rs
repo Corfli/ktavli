@@ -1,4 +1,4 @@
-// Where an `include` (`כלול`) points. hebrewlang has no module system:
+// Where an `include` (`כלול`) points. ktavli has no module system:
 // an include is always a file of the program's own.
 
 use std::path::{Path, PathBuf};

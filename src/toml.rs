@@ -1,6 +1,6 @@
-// hebrewlang.toml: what's in [project], and `hebrewlang fix`, which repairs the
+// ktavli.toml: what's in [project], and `ktavli fix`, which repairs the
 // file (or writes one) and reads the includes to find where the program
-// starts. Nothing but hebrewlang.toml is ever changed.
+// starts. Nothing but ktavli.toml is ever changed.
 
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use crate::lexer::{Lexer, Tok};
 
-/// The keys hebrewlang reads, in the order `fix` writes them.
+/// The keys ktavli reads, in the order `fix` writes them.
 const KNOWN: &[&str] = &["name", "version", "main"];
 
 /// [project]'s keys and their values, without quotes. Keys written
@@ -101,7 +101,7 @@ fn quote(s: &str) -> String {
     format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
 }
 
-/// A name like `hebrewlang new` makes: letters, digits, - and _.
+/// A name like `ktavli new` makes: letters, digits, - and _.
 fn clean_name(s: &str) -> String {
     let mut out = String::new();
     for c in s.trim().chars() {
@@ -155,7 +155,7 @@ fn start_files(root: &Path, files: &[PathBuf]) -> (Vec<String>, Vec<String>) {
     (starts, missing)
 }
 
-/// The fixed hebrewlang.toml for the project in `root`, and what was done
+/// The fixed ktavli.toml for the project in `root`, and what was done
 /// (or would be) to get there. `old` is the file as it is, if there is
 /// one; `files` are the project's .heb files.
 pub fn fix(old: Option<&str>, root: &Path, files: &[PathBuf]) -> (String, Vec<String>) {
@@ -181,7 +181,7 @@ pub fn fix(old: Option<&str>, root: &Path, files: &[PathBuf]) -> (String, Vec<St
                     cur = tables.iter().position(|t| t.0 == "project");
                 } else {
                     if name == "dependencies" {
-                        notes.push("hebrewlang doesn't use [dependencies] yet (there are no packages to import); left as it is".into());
+                        notes.push("ktavli doesn't use [dependencies] yet (there are no packages to import); left as it is".into());
                     }
                     tables.push((name, header, vec![]));
                     cur = Some(tables.len() - 1);
@@ -206,7 +206,7 @@ pub fn fix(old: Option<&str>, root: &Path, files: &[PathBuf]) -> (String, Vec<St
             }
             Line::Key { key, .. } => {
                 if in_project {
-                    notes.push(format!("hebrewlang doesn't use `{}`; left as it is", key));
+                    notes.push(format!("ktavli doesn't use `{}`; left as it is", key));
                 }
                 Ok(raw.trim_end().to_string())
             }
@@ -331,7 +331,7 @@ mod tests {
     use super::*;
 
     fn dir(name: &str, files: &[(&str, &str)]) -> (PathBuf, Vec<PathBuf>) {
-        let d = std::env::temp_dir().join(format!("hebrewlang-toml-{}-{}", name, std::process::id()));
+        let d = std::env::temp_dir().join(format!("ktavli-toml-{}-{}", name, std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(d.join(name)).unwrap();
         let d = d.join(name);

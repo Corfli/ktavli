@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 fn corfli() -> &'static str {
-    env!("CARGO_BIN_EXE_hebrewlang")
+    env!("CARGO_BIN_EXE_ktavli")
 }
 
 struct Directives {
@@ -109,7 +109,7 @@ fn cases_ext(dir: &Path, ext: &str) -> Vec<(String, PathBuf)> {
 }
 
 /// A copy of tests/cases with every .cfl converted to .heb by
-/// `hebrewlang convert` (and the .cfl files left out).
+/// `ktavli convert` (and the .cfl files left out).
 fn hebrew_cases(t: &Path) -> PathBuf {
     let dst = t.join("hebrew-cases");
     let _ = fs::remove_dir_all(&dst);
@@ -246,7 +246,7 @@ fn hebrew_programs_run() {
     run_all_in(&t, &tests_dir().join("hebrew"), "heb", &["--no-opt".to_string()], false);
 }
 
-/// `english_rt`: build with HEBREWLANG_RUNTIME=en (Hebrew copies of the
+/// `english_rt`: build with KTAVLI_RUNTIME=en (Hebrew copies of the
 /// English tests, compared with the English .out files).
 fn run_all_in(t: &Path, dir: &Path, ext: &str, extra: &[String], english_rt: bool) {
     fs::create_dir_all(t).unwrap();
@@ -260,7 +260,7 @@ fn run_all_in(t: &Path, dir: &Path, ext: &str, extra: &[String], english_rt: boo
         let mut cmd = Command::new(corfli());
         cmd.arg("build").arg(&file).arg("-o").arg(&exe).args(&flags);
         if english_rt {
-            cmd.env("HEBREWLANG_RUNTIME", "en");
+            cmd.env("KTAVLI_RUNTIME", "en");
         }
         let b = cmd.output().unwrap();
         if !b.status.success() {
@@ -425,17 +425,17 @@ fn code_is_formatted() {
 fn help_lists_everything() {
     let short = Command::new(corfli()).output().unwrap();
     let short = String::from_utf8_lossy(&short.stdout);
-    assert!(short.starts_with("Usage: hebrewlang"), "{}", short);
+    assert!(short.starts_with("Usage: ktavli"), "{}", short);
     // every command shows in the short text too
     for want in ["new <name>", "build", "run", "check", "test", "fmt", "convert <f>", "fix", "clean"] {
-        assert!(short.contains(&format!("  {} ", want)), "hebrewlang alone doesn't list {}", want);
+        assert!(short.contains(&format!("  {} ", want)), "ktavli alone doesn't list {}", want);
     }
     for args in [&["--help"][..], &["-h"], &["help"]] {
         let out = Command::new(corfli()).args(args).output().unwrap();
         assert!(out.status.success());
         let long = String::from_utf8_lossy(&out.stdout);
         for want in ["--debug", "--windows", "--linux", "--target", "--out", "--jobs", "--check", "--version", "-- <args>", "fmt", "fix", "convert", "Examples:"] {
-            assert!(long.contains(want), "hebrewlang {:?} doesn't mention {}", args, want);
+            assert!(long.contains(want), "ktavli {:?} doesn't mention {}", args, want);
         }
     }
 }
@@ -457,35 +457,35 @@ fn examples_build() {
 }
 
 #[test]
-fn fix_writes_and_repairs_hebrewlang_toml() {
+fn fix_writes_and_repairs_ktavli_toml() {
     let d = tmp().join("fixme");
     let _ = fs::remove_dir_all(&d);
     fs::create_dir_all(d.join("lib")).unwrap();
     fs::write(d.join("game.heb"), "כלול lib/util.heb\nתדפיס(כפול(2))\n").unwrap();
     fs::write(d.join("lib").join("util.heb"), "פעולה כפול(שלם n) מחזירה שלם:\n    החזר n * 2\nסוף\n").unwrap();
     let run = |args: &[&str]| Command::new(corfli()).args(args).current_dir(&d).output().unwrap();
-    // no hebrewlang.toml: fix makes one, with the file the program starts in
+    // no ktavli.toml: fix makes one, with the file the program starts in
     let r = run(&["fix"]);
     assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
-    assert_eq!(fs::read_to_string(d.join("hebrewlang.toml")).unwrap(), "[project]\nname = \"fixme\"\nversion = \"0.1.0\"\nmain = \"game.heb\"\n");
+    assert_eq!(fs::read_to_string(d.join("ktavli.toml")).unwrap(), "[project]\nname = \"fixme\"\nversion = \"0.1.0\"\nmain = \"game.heb\"\n");
     let r = run(&["run"]);
     assert_eq!(String::from_utf8_lossy(&r.stdout), "4\n", "{}", String::from_utf8_lossy(&r.stderr));
     assert!(run(&["fix", "--check"]).status.success());
     // a broken one: --check only says so, fix repairs it
-    fs::write(d.join("hebrewlang.toml"), "name: fixme\nversion = 2\nmain = game.heb\n").unwrap();
+    fs::write(d.join("ktavli.toml"), "name: fixme\nversion = 2\nmain = game.heb\n").unwrap();
     let r = run(&["fix", "--check"]);
     assert_eq!(r.status.code(), Some(1));
     assert!(run(&["fix"]).status.success());
-    assert_eq!(fs::read_to_string(d.join("hebrewlang.toml")).unwrap(), "[project]\nname = \"fixme\"\nversion = \"2.0.0\"\nmain = \"game.heb\"\n");
-    // a folder with no code gets no hebrewlang.toml
+    assert_eq!(fs::read_to_string(d.join("ktavli.toml")).unwrap(), "[project]\nname = \"fixme\"\nversion = \"2.0.0\"\nmain = \"game.heb\"\n");
+    // a folder with no code gets no ktavli.toml
     let empty = tmp().join("fix-empty");
     let _ = fs::remove_dir_all(&empty);
     fs::create_dir_all(&empty).unwrap();
     let r = Command::new(corfli()).arg("fix").current_dir(&empty).output().unwrap();
-    assert!(!r.status.success() && !empty.join("hebrewlang.toml").exists());
+    assert!(!r.status.success() && !empty.join("ktavli.toml").exists());
 }
 
-/// `hebrewlang new`: a Hebrew hello world that runs.
+/// `ktavli new`: a Hebrew hello world that runs.
 #[test]
 fn new_project_runs() {
     let t = tmp().join("newproj");

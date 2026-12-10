@@ -3,7 +3,7 @@
 // `סוף` is `}`, `תדפיס` is `print`. Everything after the parser is shared.
 //
 // The same pass also writes down what each Hebrew word is in English, so a
-// .heb file can be turned into plain English code (`hebrewlang convert`), and
+// .heb file can be turned into plain English code (`ktavli convert`), and
 // `to_hebrew` does the opposite.
 //
 // Blocks: a block opens with `אז` / `בצע` / `:` or at the end of its header's

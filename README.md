@@ -1,12 +1,12 @@
-# hebrewlang
+# Ktavli · כתבלי
 
-[![CI](https://github.com/Corfli/hebrewlang/actions/workflows/ci.yml/badge.svg)](https://github.com/Corfli/hebrewlang/actions/workflows/ci.yml)
+[![CI](https://github.com/Corfli/ktavli/actions/workflows/ci.yml/badge.svg)](https://github.com/Corfli/ktavli/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **English:** hebrewlang is a programming language you write in Hebrew. It is
+> **English:** Ktavli is a programming language you write in Hebrew. It is
 > a real compiler, not an interpreter: `.heb` files become small, fast native
 > executables for Linux and Windows. The compiler is written in Rust with
-> zero dependencies and its own x86-64 code generator. `hebrewlang convert`
+> zero dependencies and its own x86-64 code generator. `ktavli convert`
 > translates programs between Hebrew and English keywords.
 
 שפת תכנות שכותבים בעברית, והיא מתקמפלת לתוכנית אמיתית: קובץ הרצה קטן
@@ -26,7 +26,7 @@
 ```
 
 ```
-$ hebrewlang run shalom.heb
+$ ktavli run shalom.heb
 שלום, עולם!
 1 — אי-זוגי
 2 — זוגי
@@ -35,28 +35,28 @@ $ hebrewlang run shalom.heb
 
 ## הורדה
 
-קובץ מוכן ללינוקס ולווינדוס נמצא ב-[Releases](https://github.com/Corfli/hebrewlang/releases).
+קובץ מוכן ללינוקס ולווינדוס נמצא ב-[Releases](https://github.com/Corfli/ktavli/releases).
 או לבנות לבד (צריך [Rust](https://rustup.rs)):
 
 ```
-git clone https://github.com/Corfli/hebrewlang
-cd hebrewlang
-cargo build --release      # target/release/hebrewlang
+git clone https://github.com/Corfli/ktavli
+cd ktavli
+cargo build --release      # target/release/ktavli
 ```
 
-hebrewlang הוא פיצול (fork) של Corfli. הקומפיילר זהה: אותו מהדר, אותה
+Ktavli הוא פיצול (fork) של Corfli. הקומפיילר זהה: אותו מהדר, אותה
 מהירות (ברמה של gcc -O2) ואותם קבצים זעירים ("שלום, עולם" שוקל 295 בתים).
 רק המילים בעברית.
 
 ## להתחיל
 
 ```
-hebrewlang new shalom      # פרויקט חדש: hebrewlang.toml + src/main.heb
+ktavli new shalom      # פרויקט חדש: ktavli.toml + src/main.heb
 cd shalom
-hebrewlang run             # בונה ומריץ
-hebrewlang build -w        # out/shalom.exe לווינדוס
-hebrewlang run game.heb    # קובץ אחד, בלי פרויקט
-hebrewlang fmt             # מסדר את הקוד (הזחות, אז:, סוף)
+ktavli run             # בונה ומריץ
+ktavli build -w        # out/shalom.exe לווינדוס
+ktavli run game.heb    # קובץ אחד, בלי פרויקט
+ktavli fmt             # מסדר את הקוד (הזחות, אז:, סוף)
 ```
 
 קבצי קוד נגמרים ב-`.heb`.
@@ -74,7 +74,7 @@ hebrewlang fmt             # מסדר את הקוד (הזחות, אז:, סוף)
 - סוף הקובץ סוגר הכול.
 
 אפשר לכתוב `סוף אם`, `סוף כל עוד`, `סוף פעולה`… ואז הקומפיילר בודק
-שבאמת זה מה שנסגר. הזחה לא חובה (אבל `hebrewlang fmt` מוסיף אותה).
+שבאמת זה מה שנסגר. הזחה לא חובה (אבל `ktavli fmt` מוסיף אותה).
 
 קוד שאחרי פעולה צריך `סוף` לפניו, אחרת הוא נחשב חלק מהפעולה.
 
@@ -125,9 +125,9 @@ hebrewlang fmt             # מסדר את הקוד (הזחות, אז:, סוף)
 ## המרה: אנגלית ⇄ עברית
 
 ```
-hebrewlang convert snake.cfl         # כותב snake.heb: אותה תוכנית בעברית
-hebrewlang convert snake.heb         # כותב snake.cfl: קוד Corfli באנגלית
-hebrewlang convert game.heb -o -     # מדפיס במקום לכתוב קובץ
+ktavli convert snake.cfl         # כותב snake.heb: אותה תוכנית בעברית
+ktavli convert snake.heb         # כותב snake.cfl: קוד Corfli באנגלית
+ktavli convert game.heb -o -     # מדפיס במקום לכתוב קובץ
 ```
 
 ההמרה מחליפה את המילים השמורות ואת השמות המובנים (`print` ⇄ `תדפיס`),
@@ -182,26 +182,26 @@ hebrewlang convert game.heb -o -     # מדפיס במקום לכתוב קובץ
 
 ## בלי מודולים
 
-ב-hebrewlang אין מערכת מודולים (`corfli add` וכו'). `כלול` עובד על קבצים
+ב-Ktavli אין מערכת מודולים (`corfli add` וכו'). `כלול` עובד על קבצים
 של התוכנית עצמה: `כלול משחק/שחקן.heb`.
 
 ## לבנות את הקומפיילר
 
 ```
 cargo build --release
-cargo build --release --target x86_64-pc-windows-gnu    # hebrewlang.exe
+cargo build --release --target x86_64-pc-windows-gnu    # ktavli.exe
 cargo test --release
 ```
 
 התיעוד באנגלית ב-`docs/` הוא של Corfli. כל מה שכתוב שם עובד אותו דבר
-ב-hebrewlang, ו-`hebrewlang convert` הופך כל דוגמה משם לעברית.
+ב-Ktavli, ו-`ktavli convert` הופך כל דוגמה משם לעברית.
 
 ## מה עוד חסר
 
 - בקונסול של ווינדוס (cmd) עברית מודפסת הפוך (משמאל לימין). ב-Windows
   Terminal ובלינוקס זה תקין.
 - ההודעות של כלי השורה (`compiling`, `created`…) עדיין באנגלית.
-- `hebrewlang convert` על תיקייה שלמה.
+- `ktavli convert` על תיקייה שלמה.
 - תיעוד מלא בעברית.
 
 רוצים לעזור? Issues ו-Pull Requests מתקבלים בשמחה.

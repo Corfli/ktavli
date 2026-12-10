@@ -307,7 +307,7 @@ const TABLE: &[(&str, &str)] = &[
     ("unexpected character `{}`", "תו לא צפוי `{}`"),
 
     // ---------- parser.rs ----------
-    ("`{}` is one of Corfli's own words, so it can't be a name: pick another", "`{}` היא מילה שמורה של hebrewlang, אז אי אפשר להשתמש בה כשם: בחרו אחרת"),
+    ("`{}` is one of Corfli's own words, so it can't be a name: pick another", "`{}` היא מילה שמורה של ktavli, אז אי אפשר להשתמש בה כשם: בחרו אחרת"),
     ("put this on a new line, or separate with ;", "שימו את זה בשורה חדשה, או הפרידו עם ;"),
     ("this } has no matching {", "ל-סוף הזה אין בלוק פתוח תואם"),
     ("a struct can be used in every file; leave out priv", "מבנה אפשר להשתמש בו בכל קובץ; השמיטו פרטית"),
@@ -366,15 +366,15 @@ const TABLE: &[(&str, &str)] = &[
     ("can't find {}", "לא מוצא את {}"),
     ("looked in the modules/ folder of {} and of the folders above it", "חיפשתי בתיקיית modules/ של {} ובתיקיות שמעליה"),
     ("looked for {}", "חיפשתי את {}"),
-    ("add it to the project: corfli add {}", "הוסיפו אותו לפרויקט: hebrewlang add {}"),
-    ("there's no module named {} here (corfli add lists the ones that come with corfli)", "אין מודול בשם {} כאן (hebrewlang add מציג את אלה שמגיעים עם hebrewlang)"),
+    ("add it to the project: corfli add {}", "הוסיפו אותו לפרויקט: ktavli add {}"),
+    ("there's no module named {} here (corfli add lists the ones that come with corfli)", "אין מודול בשם {} כאן (ktavli add מציג את אלה שמגיעים עם ktavli)"),
 
     // ---------- check.rs: items, structs, enums, functions ----------
     ("code outside a function only runs in the file you build", "קוד מחוץ לפעולה רץ רק בקובץ שאתם בונים"),
     ("put it inside a fn, or move it to the main file", "שימו אותו בתוך פעולה, או העבירו אותו לקובץ הראשי"),
     ("`{}` changes from {} to {}, but functions use it", "`{}` משתנה מ{} ל{}, אבל פעולות משתמשות בו"),
     ("a variable that functions use has to keep one type", "משתנה שפעולות משתמשות בו חייב לשמור על סוג אחד"),
-    ("`{}` is built into Corfli; pick another name", "`{}` מובנה ב-hebrewlang; בחרו שם אחר"),
+    ("`{}` is built into Corfli; pick another name", "`{}` מובנה ב-ktavli; בחרו שם אחר"),
     ("struct `{}` is defined twice", "המבנה `{}` מוגדר פעמיים"),
     ("first one: {}", "הראשון: {}"),
     ("two fields are named `{}`", "שני שדות נקראים `{}`"),
@@ -419,7 +419,7 @@ const TABLE: &[(&str, &str)] = &[
     ("unknown type `{}`", "סוג לא מוכר `{}`"),
     ("one thread needs no type: t := thread work(...)", "תהליכון בודד לא צריך סוג: t := תהליכון עבודה(...)"),
     ("a list can't hold {}", "רשימה לא יכולה להחזיק {}"),
-    ("float (32 bits) isn't in Corfli yet; use double", "float (32 ביט) עדיין לא ב-hebrewlang; השתמשו ב-עשרוני"),
+    ("float (32 bits) isn't in Corfli yet; use double", "float (32 ביט) עדיין לא ב-ktavli; השתמשו ב-עשרוני"),
     ("`int.{}` isn't a type; use int.short, int or int.long", "`שלם.{}` הוא לא סוג; השתמשו ב-שלם.קצר, שלם או שלם.ארוך"),
     ("only int types can be unsigned", "רק סוגי שלם יכולים להיות חיוביים"),
     ("this constant depends on itself", "הקבוע הזה תלוי בעצמו"),
@@ -436,7 +436,7 @@ const TABLE: &[(&str, &str)] = &[
     ("add a thread: .add(thread work(...))", "הוסיפו תהליכון: .הוסף(תהליכון עבודה(...))"),
 
     // ---------- check.rs: returns, loops, assign ----------
-    ("`{}` calls itself (maybe through another function), so Corfli can't work out what it gives back", "`{}` קורא לעצמו (אולי דרך פעולה אחרת), אז hebrewlang לא יכול להבין מה הוא מחזיר"),
+    ("`{}` calls itself (maybe through another function), so Corfli can't work out what it gives back", "`{}` קורא לעצמו (אולי דרך פעולה אחרת), אז ktavli לא יכול להבין מה הוא מחזיר"),
     ("write its return type: fn {}(...) -> int", "כתבו את סוג ההחזרה שלו: פעולה {}(...) מחזירה שלם"),
     ("`{}` has to give back {} here", "`{}` חייב להחזיר {} כאן"),
     ("the end of the function is reached without a return", "הגענו לסוף הפעולה בלי החזר"),
@@ -579,7 +579,7 @@ const TABLE: &[(&str, &str)] = &[
     ("put the value inside the string instead: \"score: {x}\"", "שימו את הערך בתוך המחרוזת במקום: \"score: {x}\""),
     ("can't mix {} and {}", "אי אפשר לערבב {} ו{}"),
     ("convert one side, like: {}(x)", "המירו צד אחד, כמו: {}(x)"),
-    ("double and float arrive in phase 2 of Corfli", "עשרוני ו-float מגיעים בשלב 2 של hebrewlang"),
+    ("double and float arrive in phase 2 of Corfli", "עשרוני ו-float מגיעים בשלב 2 של ktavli"),
     ("print doesn't give back a value", "תדפיס לא מחזיר ערך"),
     ("use it as its own line", "השתמשו בו כשורה נפרדת"),
     ("term.clear() doesn't give back a value", "מסוף.נקה() לא מחזיר ערך"),
@@ -776,7 +776,7 @@ mod tests {
         assert_eq!(translate("this line does nothing"), "השורה הזו לא עושה כלום");
         assert_eq!(translate("use it as its own line"), "השתמשו בו כשורה נפרדת");
         assert_eq!(translate("`hp` is a constant; it can't change"), "`hp` הוא קבוע; אי אפשר לשנות אותו");
-        assert_eq!(translate("`x` is built into Corfli; pick another name"), "`x` מובנה ב-hebrewlang; בחרו שם אחר");
+        assert_eq!(translate("`x` is built into Corfli; pick another name"), "`x` מובנה ב-ktavli; בחרו שם אחר");
         assert_eq!(translate("a list can't hold string"), "רשימה לא יכולה להחזיק מחרוזת");
         assert_eq!(translate("a list can't hold int[]"), "רשימה לא יכולה להחזיק שלם[]");
         assert_eq!(translate("expected int, got byte"), "ציפיתי לשלם, התקבל בייט");

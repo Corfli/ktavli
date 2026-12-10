@@ -54,7 +54,7 @@ use diag::{Diag, SourceFile, Style};
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 const USAGE: &str = "\
-Usage: hebrewlang <command> [options] [file]
+Usage: ktavli <command> [options] [file]
 
 Commands:
   new <name>    Create a new project
@@ -64,7 +64,7 @@ Commands:
   test          Build and run the programs in tests/
   fmt           Lay out the code the standard way
   convert <f>   Turn English code (.cfl) into Hebrew (.heb), or back
-  fix           Repair hebrewlang.toml, or make one
+  fix           Repair ktavli.toml, or make one
   clean         Remove the out folder
 
 Options:
@@ -77,11 +77,11 @@ Options:
   -V, --version     Print version
 ";
 
-/// `hebrewlang --help`: everything, including what USAGE leaves out.
+/// `ktavli --help`: everything, including what USAGE leaves out.
 const HELP: &str = "\
-The compiler for hebrewlang, a programming language written in Hebrew
+The compiler for ktavli, a programming language written in Hebrew
 
-Usage: hebrewlang <command> [options] [file] [-- args]
+Usage: ktavli <command> [options] [file] [-- args]
 
 Commands:
   new <name>    Create a new project in the folder <name>
@@ -91,12 +91,12 @@ Commands:
   test          Build and run the programs in tests/
   fmt           Lay out the code the standard way
   convert <f>   x.cfl (English, Corfli) -> x.heb (Hebrew), or x.heb -> x.cfl
-  fix           Repair hebrewlang.toml, or make one
+  fix           Repair ktavli.toml, or make one
   clean         Remove the out folder
   help          Print this help
 
-Without a file, hebrewlang works on the project it's in: it looks for
-hebrewlang.toml here and in the folders above, and starts at src/main.heb.
+Without a file, ktavli works on the project it's in: it looks for
+ktavli.toml here and in the folders above, and starts at src/main.heb.
 Name a .heb file to work on just that. test and fmt also take a folder.
 
 Options:
@@ -114,15 +114,15 @@ Options:
   -- <args>            run: pass everything after -- to the program
 
 Examples:
-  hebrewlang new shalom            make a project (then cd shalom)
-  hebrewlang run                   build and run it
-  hebrewlang run game.heb -- 3     run one file and give it the argument 3
-  hebrewlang build -w              build out/shalom.exe for Windows
-  hebrewlang convert snake.cfl     write snake.heb, the same program in Hebrew
+  ktavli new shalom            make a project (then cd shalom)
+  ktavli run                   build and run it
+  ktavli run game.heb -- 3     run one file and give it the argument 3
+  ktavli build -w              build out/shalom.exe for Windows
+  ktavli convert snake.cfl     write snake.heb, the same program in Hebrew
 ";
 
 fn print_help() -> ! {
-    print!("hebrewlang {}\n{}", VERSION, HELP);
+    print!("ktavli {}\n{}", VERSION, HELP);
     process::exit(0);
 }
 
@@ -186,7 +186,7 @@ fn parse_args() -> Args {
             }
             "-h" | "--help" => print_help(),
             "-V" | "--version" => {
-                println!("hebrewlang {}", VERSION);
+                println!("ktavli {}", VERSION);
                 process::exit(0);
             }
             "-d" | "--debug" => a.debug = true,
@@ -224,11 +224,11 @@ fn parse_args() -> Args {
             }
             s if s.starts_with("-b") => a.obf = obf_level(&s[2..]),
             s if s.starts_with("--obfuscate=") => a.obf = obf_level(&s["--obfuscate=".len()..]),
-            s if s.starts_with('-') => fail(&format!("unknown option `{}` (see hebrewlang --help)", s)),
+            s if s.starts_with('-') => fail(&format!("unknown option `{}` (see ktavli --help)", s)),
             s if a.cmd.is_empty() => a.cmd = s.to_string(),
             s if a.cmd == "new" && a.name.is_none() => a.name = Some(s.to_string()),
             s if a.file.is_none() => a.file = Some(PathBuf::from(s)),
-            s => fail(&format!("unexpected `{}` (see hebrewlang --help)", s)),
+            s => fail(&format!("unexpected `{}` (see ktavli --help)", s)),
         }
     }
     a
@@ -251,7 +251,7 @@ fn main() {
         "fmt" => cmd_fmt(&a),
         "fix" => cmd_fix(&a),
         "convert" => cmd_convert(&a),
-        c => fail(&format!("unknown command `{}` (see hebrewlang --help)", c)),
+        c => fail(&format!("unknown command `{}` (see ktavli --help)", c)),
     }
 }
 
@@ -276,7 +276,7 @@ fn project(a: &Args) -> Project {
     }
     let mut dir = std::env::current_dir().unwrap_or_else(|_| fail("can't read the current folder"));
     loop {
-        let toml = dir.join("hebrewlang.toml");
+        let toml = dir.join("ktavli.toml");
         if toml.is_file() {
             let text = fs::read_to_string(&toml).unwrap_or_else(|e| fail(&format!("can't read {}: {}", toml.display(), e)));
             let keys = toml::project(&text);
@@ -286,18 +286,18 @@ fn project(a: &Args) -> Project {
                 None => dir.join("src").join("main.heb"),
             };
             if !entry.is_file() {
-                fail(&format!("this project has no {}\n  set main = \"file.heb\" in hebrewlang.toml to start somewhere else (hebrewlang fix can look for it)", entry.display()));
+                fail(&format!("this project has no {}\n  set main = \"file.heb\" in ktavli.toml to start somewhere else (ktavli fix can look for it)", entry.display()));
             }
             return Project { name, out_dir: dir.join("out"), entry, root: dir };
         }
         if !dir.pop() {
-            fail("there's no hebrewlang.toml in this folder or any folder above it\n  make a project with: hebrewlang new <name>\n  or name a file: hebrewlang run shalom.heb");
+            fail("there's no ktavli.toml in this folder or any folder above it\n  make a project with: ktavli new <name>\n  or name a file: ktavli run shalom.heb");
         }
     }
 }
 
 fn cmd_new(a: &Args) {
-    let name = a.name.clone().unwrap_or_else(|| fail("give the project a name: hebrewlang new shalom"));
+    let name = a.name.clone().unwrap_or_else(|| fail("give the project a name: ktavli new shalom"));
     if name.is_empty() || !name.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '-') {
         fail("a project name can have letters, digits, - and _");
     }
@@ -307,17 +307,17 @@ fn cmd_new(a: &Args) {
     }
     let write = |p: PathBuf, s: &str| fs::write(&p, s).unwrap_or_else(|e| fail(&format!("can't write {}: {}", p.display(), e)));
     fs::create_dir_all(dir.join("src")).unwrap_or_else(|e| fail(&format!("can't make {}: {}", dir.display(), e)));
-    write(dir.join("hebrewlang.toml"), &format!("[project]\nname = \"{}\"\nversion = \"0.1.0\"\n", name));
+    write(dir.join("ktavli.toml"), &format!("[project]\nname = \"{}\"\nversion = \"0.1.0\"\n", name));
     write(dir.join("src").join("main.heb"), "תדפיס(\"שלום, עולם\")\n");
     write(dir.join(".gitignore"), "out/\n");
     let st = Style2 { st: Style { color: std::io::stderr().is_terminal() } };
-    eprintln!("  {} {}/  (hebrewlang.toml, src/main.heb)", st.green("created"), name);
+    eprintln!("  {} {}/  (ktavli.toml, src/main.heb)", st.green("created"), name);
 }
 
 /// `convert x.cfl` writes x.heb (English to Hebrew), `convert x.heb` writes
 /// x.cfl; `-o -` prints it instead.
 fn cmd_convert(a: &Args) {
-    let f = a.file.clone().unwrap_or_else(|| fail("name a file to convert: hebrewlang convert game.cfl (or game.heb)"));
+    let f = a.file.clone().unwrap_or_else(|| fail("name a file to convert: ktavli convert game.cfl (or game.heb)"));
     let to_he = match f.extension().and_then(|e| e.to_str()) {
         Some("cfl") => true,
         Some("heb") => false,
@@ -361,9 +361,9 @@ fn cmd_clean(a: &Args) {
 /// back (so `אז:` and `סוף` come out the standard way too).
 fn format_any(f: &Path, text: &str) -> Result<String, &'static str> {
     if f.extension().map(|e| e == "heb").unwrap_or(false) {
-        let en = hebrew::to_english(text).map_err(|_| "it has mistakes; hebrewlang check shows them")?;
+        let en = hebrew::to_english(text).map_err(|_| "it has mistakes; ktavli check shows them")?;
         let en = fmt::format(&en)?;
-        hebrew::to_hebrew(&en).map_err(|_| "it has mistakes; hebrewlang check shows them")
+        hebrew::to_hebrew(&en).map_err(|_| "it has mistakes; ktavli check shows them")
     } else {
         fmt::format(text)
     }
@@ -408,7 +408,7 @@ fn cmd_fmt(a: &Args) {
     if changed == 0 {
         eprintln!("  {} {} {}, all formatted{}", st.green("checked"), n, files_word, skipped);
     } else if a.check {
-        eprintln!("  {} of {} {} need formatting{} (run hebrewlang fmt)", changed, n, files_word, skipped);
+        eprintln!("  {} of {} {} need formatting{} (run ktavli fmt)", changed, n, files_word, skipped);
     } else {
         eprintln!("  formatted {} of {} {}{}", changed, n, files_word, skipped);
     }
@@ -423,20 +423,20 @@ fn cmd_fmt(a: &Args) {
 fn cmd_fix(a: &Args) {
     let start = match &a.file {
         Some(f) if f.is_dir() => f.clone(),
-        Some(f) => fail(&format!("hebrewlang fix works on a project's folder, not {}", f.display())),
+        Some(f) => fail(&format!("ktavli fix works on a project's folder, not {}", f.display())),
         None => std::env::current_dir().unwrap_or_else(|_| fail("can't read the current folder")),
     };
     let mut root = start.clone();
-    while !root.join("hebrewlang.toml").is_file() {
+    while !root.join("ktavli.toml").is_file() {
         if !root.pop() {
             root = start.clone();
             break;
         }
     }
-    let path = root.join("hebrewlang.toml");
+    let path = root.join("ktavli.toml");
     let has_code = |d: &Path| fs::read_dir(d).map(|rd| rd.flatten().any(|e| is_source(&e.path()))).unwrap_or(false);
     if !path.is_file() && !has_code(&root) && !has_code(&root.join("src")) {
-        fail(&format!("there's no hebrewlang.toml and no .heb files in {}\n  make a project with: hebrewlang new <name>", root.display()));
+        fail(&format!("there's no ktavli.toml and no .heb files in {}\n  make a project with: ktavli new <name>", root.display()));
     }
     let old = if path.is_file() { Some(fs::read_to_string(&path).unwrap_or_else(|e| fail(&format!("can't read {}: {}", path.display(), e)))) } else { None };
     // (tests aren't where a program starts)
@@ -448,7 +448,7 @@ fn cmd_fix(a: &Args) {
     if !changed {
         eprintln!("  {} {}: nothing to fix", st.green("checked"), shown);
     } else if a.check {
-        eprintln!("  {} {} needs fixing (run hebrewlang fix):", st.red("broken"), shown);
+        eprintln!("  {} {} needs fixing (run ktavli fix):", st.red("broken"), shown);
     } else {
         fs::write(&path, &text).unwrap_or_else(|e| fail(&format!("can't write {}: {}", path.display(), e)));
         eprintln!("  {} {}", st.green(if old.is_some() { "fixed" } else { "wrote" }), shown);
@@ -806,11 +806,11 @@ fn test_files(a: &Args) -> (PathBuf, Vec<PathBuf>) {
         None => {
             let mut dir = std::env::current_dir().unwrap_or_else(|_| fail("can't read the current folder"));
             loop {
-                if dir.join("hebrewlang.toml").is_file() {
+                if dir.join("ktavli.toml").is_file() {
                     break dir.join("tests");
                 }
                 if !dir.pop() {
-                    fail("there's no hebrewlang.toml here or above; name a test file or folder: hebrewlang test tests/");
+                    fail("there's no ktavli.toml here or above; name a test file or folder: ktavli test tests/");
                 }
             }
         }
@@ -837,7 +837,7 @@ fn test_files(a: &Args) -> (PathBuf, Vec<PathBuf>) {
 /// that. NAME.in, if there is one, is its input.
 fn cmd_test(a: &Args) {
     if a.os != host() {
-        fail(&format!("tests run on this computer; build a {} program with `hebrewlang build {}` instead", a.os.name(), if a.os == Os::Windows { "-w" } else { "-l" }));
+        fail(&format!("tests run on this computer; build a {} program with `ktavli build {}` instead", a.os.name(), if a.os == Os::Windows { "-w" } else { "-l" }));
     }
     let st = Style2 { st: Style { color: std::io::stderr().is_terminal() } };
     let (dir, files) = test_files(a);
@@ -849,7 +849,7 @@ fn cmd_test(a: &Args) {
     }
     // a project's test programs go to out/tests, others next to them in out/
     let out_dir = match dir.parent() {
-        Some(p) if p.join("hebrewlang.toml").is_file() && dir.file_name().map(|n| n == "tests").unwrap_or(false) => p.join("out").join("tests"),
+        Some(p) if p.join("ktavli.toml").is_file() && dir.file_name().map(|n| n == "tests").unwrap_or(false) => p.join("out").join("tests"),
         _ => dir.join("out"),
     };
     let t0 = Instant::now();
@@ -919,7 +919,7 @@ fn cmd_test(a: &Args) {
 
 fn cmd_run(a: &Args) {
     if a.os != host() {
-        fail(&format!("a {} program can't run on this computer; build it with `hebrewlang build {}` and copy it over", a.os.name(), if a.os == Os::Windows { "-w" } else { "-l" }));
+        fail(&format!("a {} program can't run on this computer; build it with `ktavli build {}` and copy it over", a.os.name(), if a.os == Os::Windows { "-w" } else { "-l" }));
     }
     let out = build(a);
     let exe = if out.is_absolute() || out.components().count() > 1 { out.clone() } else { Path::new(".").join(&out) };

@@ -1,6 +1,6 @@
 // משחק ניחוש: המחשב בוחר מספר מ-1 עד 100, ואתם מנחשים.
 //
-//     hebrewlang run examples/guess.heb
+//     ktavli run examples/guess.heb
 
 פעולה רמז(שלם ניחוש, שלם סוד) מחזירה מחרוזת:
     אם ניחוש < סוד אז:
